@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 @media(max-width:760px){.top{position:static}.rowbtn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rowbtn .units{grid-column:1/-1;order:3}.rowbg{width:100%;opacity:.1}.unit{width:46px}.por{width:44px;height:44px}.det{padding:12px}.patch span{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
-<link rel="stylesheet" href="skins.css">
+<link rel="stylesheet" href="skins.css?v=202612120018">
 </head>
 <body>
 <div id="decor" aria-hidden="true"></div>
@@ -342,12 +342,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </footer>
 <div id="tip" role="tooltip"></div>
 
-<script src="data.js"></script>
-<script src="dd.js"></script>
-<script src="fr.js"></script>
-<script src="img-i.js"></script>
-<script src="img-t.js"></script>
-<script src="moi.js"></script>
+<script src="data.js?v=202612120018"></script>
+<script src="dd.js?v=202612120018"></script>
+<script src="fr.js?v=202612120018"></script>
+<script src="img-i.js?v=202612120018"></script>
+<script src="img-t.js?v=202612120018"></script>
+<script>document.write('<script src="moi.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 {
 const D = window.TFT || {champs:[],traits:[],items:[],augs:[],comps:[]};
