@@ -203,6 +203,18 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 .rk{font:700 34px/1 'Barlow Condensed',sans-serif;color:var(--rc,var(--ink))}
 .rk small{font-size:22px;color:var(--ink);margin-left:6px}
 .fig{position:relative;height:220px}
+.lpcard{margin-bottom:16px;background:radial-gradient(700px 240px at 0 0,color-mix(in srgb,var(--rc) 14%,transparent),transparent 70%),var(--panel)}
+.lptitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lphead{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;margin:6px 0 10px}
+.lprk{display:flex;gap:12px;align-items:center}.lprk .rk{font-size:30px;color:var(--rc)}.lprk .rk small{font-size:19px}
+.emb{flex:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--rc,#888) 60%,transparent))}
+.chips{display:flex;gap:6px;margin-top:5px}.chip{font:600 12px/1 Inter,sans-serif;padding:4px 7px;border-radius:5px;border:1px solid}
+.chip.up{color:#5ee59a;border-color:rgba(94,229,154,.45);background:rgba(94,229,154,.08)}.chip.dn{color:#ff6b7a;border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.08)}
+.lpst{display:grid;gap:2px}.lpst b{font:700 26px/1 'Barlow Condensed',sans-serif}
+.lpcard .fig{height:300px}
+.lptip{position:absolute;display:none;pointer-events:none;background:rgba(10,12,24,.95);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:5}
+.lptip b{display:block;margin-bottom:3px}
+@supports (display:grid){.lpline{stroke-dasharray:4000;animation:draw 1.4s ease-out both}@keyframes draw{from{stroke-dashoffset:4000}}.lpnow{animation:pulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{50%{transform:scale(1.35)}}}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:12px Inter;fill:var(--mute)}
 .dist{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:130px}
@@ -237,7 +249,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 @media(max-width:760px){.top{position:static}.rowbtn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rowbtn .units{grid-column:1/-1;order:3}.rowbg{width:100%;opacity:.1}.unit{width:46px}.por{width:44px;height:44px}.det{padding:12px}.patch span{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
-<link rel="stylesheet" href="skins.css?v=202612120018">
+<link rel="stylesheet" href="skins.css?v=202612120024">
 </head>
 <body>
 <div id="decor" aria-hidden="true"></div>
@@ -342,11 +354,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </footer>
 <div id="tip" role="tooltip"></div>
 
-<script src="data.js?v=202612120018"></script>
-<script src="dd.js?v=202612120018"></script>
-<script src="fr.js?v=202612120018"></script>
-<script src="img-i.js?v=202612120018"></script>
-<script src="img-t.js?v=202612120018"></script>
+<script src="data.js?v=202612120024"></script>
+<script src="dd.js?v=202612120024"></script>
+<script src="fr.js?v=202612120024"></script>
+<script src="img-i.js?v=202612120024"></script>
+<script src="img-t.js?v=202612120024"></script>
 <script>document.write('<script src="moi.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 {
@@ -627,7 +639,7 @@ const mainTrait = g => ((g.tr || []).slice().sort((a, b) => b[3] - a[3] || b[1] 
 const gameLabel = g => { const c = gameComp(g); return c ? c.n : 'Hors méta' + (mainTrait(g) ? ' · ' + trLabel(mainTrait(g)) : ''); };
 
 function lpPerGame(ME, ranked){
-  const out = {}, snaps = (ME.lp || []).map(s => ({...s, ms: new Date(s.t).getTime()})).sort((a, b) => a.ms - b.ms);
+  const out = {}, snaps = snapsOf(ME);
   for (let k = 1; k < snaps.length; k++) {
     const between = ranked.filter(g => g.t > snaps[k - 1].ms && g.t <= snaps[k].ms);
     if (between.length === 1) out[between[0].id] = absLP(snaps[k]) - absLP(snaps[k - 1]);
@@ -720,19 +732,92 @@ const insHTML = i => `<div class="ins"><span class="sev ${i.s}"></span><div>
   ${i.todo && i.todo.length ? `<div class="isub">À faire</div><ul class="ilist todo">${i.todo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 </div></div>`;
 
-function drawLP(ME){
-  const s = $('#lpfig svg'); if (!s) return;
-  const pts = (ME.lp || []).map(p => ({x: new Date(p.t).getTime(), y: absLP(p), p}));
+/* ---------- courbe des LP (style tracker) ---------- */
+const snapsOf = ME => (ME.lp || []).flat(9).filter(s => s && s.tier).map(s => ({...s, ms: new Date(s.t).getTime()})).sort((a, b) => a.ms - b.ms);
+const EST = {1: 40, 2: 30, 3: 20, 4: 10, 5: -10, 6: -20, 7: -30, 8: -40};
+const ROMAN = ['IV', 'III', 'II', 'I'];
+const lpName = v => { if (v >= 2800) return TFR.MASTER + '+'; const t = TIERS[Math.floor(v / 400)]; return `${TFR[t]} ${ROMAN[Math.floor((v % 400) / 100)]}`; };
+const lpTier = v => v >= 2800 ? 'MASTER' : TIERS[Math.max(0, Math.floor(v / 400))];
+const lpTxt = v => v >= 2800 ? `${TFR.MASTER} ${Math.round(v - 2800)} LP` : `${lpName(v)} · ${Math.round(v % 100)} LP`;
+/* reconstitue la courbe à partir du rang actuel et des places (vrais points Riot quand on en a) */
+function lpSeries(ME, ranked, lpg){
+  const r = ME.rank; if (!r) return [];
+  const snaps = snapsOf(ME), games = ranked.slice().sort((a, b) => b.t - a.t);
+  let cur = absLP(r), si = snaps.length - 1, snap = !!snaps.length;
+  const pts = [];
+  for (let i = 0; i < games.length; i++) {
+    const g = games[i];
+    while (si >= 0 && snaps[si].ms > g.t) { if (i === 0 || snaps[si].ms < games[i - 1].t) { cur = absLP(snaps[si]); snap = true; } si--; }
+    const real = lpg[g.id], d = real !== undefined ? real : EST[g.place];
+    pts.push({v: cur, g, d, real: real !== undefined, snap}); snap = false;
+    cur = Math.max(0, cur - d);
+  }
+  pts.push({v: cur, start: true, t: games.length ? games[games.length - 1].t - 1 : Date.now()});
+  return pts.reverse();
+}
+const emblem = (tier, div, size = 54) => { const c = TCOL[tier] || '#8a93a6'; return `<svg class="emb" width="${size}" height="${size}" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="eg${tier}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".45"/></linearGradient></defs><path d="M30 3 53 16v28L30 57 7 44V16Z" fill="url(#eg${tier})" stroke="${c}" stroke-width="2"/><path d="M30 12 45 20v20L30 48 15 40V20Z" fill="rgba(0,0,0,.35)"/><text x="30" y="35" text-anchor="middle" font-size="${div && div.length > 2 ? 13 : 16}" font-weight="800" fill="#fff" font-family="Inter,sans-serif">${esc(div || '★')}</text></svg>`; };
+function lpHead(ME, pts){
+  const r = ME.rank;
+  if (!r) return `<div class="lphead"><div class="lprk">${emblem('IRON', '?')}<div><span class="small mute">${esc(ME.riotId)}</span><div class="rk">Non classé</div><span class="small mute">Joue tes premières parties classées du set.</span></div></div></div>`;
+  const apex = TIERS.indexOf(r.tier) >= 7, up = 100 - r.lp, down = r.lp + 1;
+  const peak = pts.length ? pts.reduce((a, b) => b.v > a.v || (b.v === a.v && b.snap) ? b : a) : null;
+  const real = pts.filter(p => p.real), est = pts.filter(p => p.d !== undefined);
+  const gain = est.length ? mean(est.map(p => p.d)) : 0;
+  return `<div class="lphead">
+    <div class="lprk" style="--rc:${TCOL[r.tier]}">${emblem(r.tier, apex ? '' : r.div)}<div><span class="small mute">${esc(ME.riotId)} · ${esc((ME.platform || '').toUpperCase())}</span>
+      <div class="rk">${esc(rankTxt(r))} <small>${r.lp} LP</small></div>
+      ${apex ? '' : `<div class="chips"><span class="chip up" title="LP qu'il te manque pour la division suivante">Div sup. +${up}</span><span class="chip dn" title="LP que tu peux perdre avant de descendre">Div inf. −${down}</span></div>`}</div></div>
+    ${peak ? `<div class="lpst"><span class="small" style="color:var(--b)">Meilleur du set</span><b style="color:${TCOL[lpTier(peak.v)]}">${esc(lpName(peak.v))}</b><span class="small mute">${Math.round(peak.v % 100)} LP${peak.snap ? "" : " (estimé)"}</span></div>` : ''}
+    <div class="lpst"><span class="small" style="color:var(--acc)">Parties classées</span><b>${r.w + r.l}</b><span class="small mute">Top 4 : ${pc(r.w / Math.max(1, r.w + r.l))}</span></div>
+    ${est.length ? `<div class="lpst"><span class="small" style="color:var(--c)">LP par partie</span><b style="color:${gain >= 0 ? 'var(--c)' : 'var(--s)'}">${gain >= 0 ? '+' : ''}${Math.round(gain)}</b><span class="small mute">${real.length ? `${real.length} réelle${real.length > 1 ? 's' : ''}, le reste estimé` : 'estimé d\'après tes places'}</span></div>` : ''}
+  </div>`;
+}
+function drawLP(ME, pts){
+  const box = $('#lpfig'), s = box && box.querySelector('svg'), tip = box && box.querySelector('.lptip'); if (!s) return;
   const draw = () => {
-    const W = s.clientWidth, H = s.clientHeight, L = 54, R = 14, T = 14, B = 26;
-    if (pts.length < 2) { s.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">La courbe se remplit à chaque mise à jour (un point par jour).</text>`; return; }
-    const x0 = pts[0].x, x1 = pts[pts.length - 1].x, ys = pts.map(p => p.y), y0 = Math.min(...ys) - 30, y1 = Math.max(...ys) + 30;
-    const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R), Y = y => T + (1 - (y - y0) / (y1 - y0 || 1)) * (H - T - B);
-    let grid = '';
-    for (let v = Math.ceil(y0 / 100) * 100; v <= y1; v += 100) { const t = TIERS[Math.min(7, Math.floor(v / 400))]; const lab = v >= 2800 ? TFR.MASTER : `${TFR[t]} ${['IV','III','II','I'][Math.floor((v % 400) / 100)]}`; grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262c3b"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${esc(W < 520 ? lab.split(' ')[0] : lab)}</text>`; }
-    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join('');
-    const last = pts[pts.length - 1];
-    s.innerHTML = `${grid}<path d="${d} L${X(last.x)},${H - B} L${X(x0)},${H - B}Z" fill="rgba(34,211,238,.08)"/><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>${pts.map(p => `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3" fill="var(--acc)"/>`).join('')}<text x="${L}" y="${H - 6}">${new Date(x0).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${new Date(x1).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</text>`;
+    const W = s.clientWidth, H = s.clientHeight, L = 74, R = 18, T = 16, B = 28;
+    if (!W) return;
+    if (pts.length < 2) { s.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Pas encore de partie classée sur ce set.</text>`; return; }
+    const vs = pts.map(p => p.v), last = vs[vs.length - 1], base = Math.floor(last / 100) * 100;
+    let y0 = Math.min(...vs, base) - 25, y1 = Math.max(...vs, Math.min(base + 100, 2800)) + 25;
+    if (y1 - y0 < 220) { const m = (220 - (y1 - y0)) / 2; y0 -= m; y1 += m; }
+    y0 = Math.max(-10, y0);
+    const X = i => L + i / (pts.length - 1) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+    let g = '';
+    /* bandes de couleur par tier + lignes de division */
+    for (let t = Math.floor(Math.max(0, y0) / 400) * 400; t < y1; t += 400) {
+      const tier = lpTier(t), top = Math.min(y1, t + 400), bot = Math.max(y0, t);
+      g += `<rect x="${L}" y="${Y(top)}" width="${W - L - R}" height="${Y(bot) - Y(top)}" fill="${TCOL[tier]}" opacity=".06"/>`;
+      if (t >= 2800) break;
+    }
+    for (let v = Math.ceil(Math.max(0, y0) / 100) * 100; v <= y1 && v <= 2800; v += 100) {
+      const tierEdge = v % 400 === 0, col = TCOL[lpTier(v)];
+      g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${tierEdge ? col : 'rgba(255,255,255,.09)'}" stroke-opacity="${tierEdge ? .7 : 1}" ${tierEdge ? '' : 'stroke-dasharray="4 5"'}/>`;
+      g += `<text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" style="fill:${col};font-weight:${tierEdge ? 700 : 500}">${esc(lpName(v))}</text>`;
+    }
+    /* dates */
+    const n = pts.length, step = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 90))));
+    for (let i = 0; i < n; i += step) { const t = pts[i].g ? pts[i].g.t : pts[i].t; g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${new Date(t).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</text>`; }
+    const col = TCOL[lpTier(last)];
+    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
+    g += `<defs><linearGradient id="lpfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><pattern id="lpdots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="${col}" fill-opacity=".35"/></pattern></defs>`;
+    g += `<path d="${d} L${X(n - 1)},${H - B} L${X(0)},${H - B}Z" fill="url(#lpfill)"/><path d="${d} L${X(n - 1)},${H - B} L${X(0)},${H - B}Z" fill="url(#lpdots)"/>`;
+    g += `<path class="lpline" d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px ${col})"/>`;
+    if (n <= 70) g += pts.map((p, i) => p.start ? '' : `<circle cx="${X(i)}" cy="${Y(p.v)}" r="2.6" style="fill:${PCOL(p.g.place)}"/>`).join('');
+    g += `<circle class="lpnow" cx="${X(n - 1)}" cy="${Y(last)}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+    g += `<line class="lpcur" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="rgba(255,255,255,.35)" style="display:none"/><circle class="lphov" r="5" fill="#fff" style="display:none"/>`;
+    s.innerHTML = g;
+    const cur = s.querySelector('.lpcur'), hov = s.querySelector('.lphov');
+    s.onpointermove = e => {
+      const b = s.getBoundingClientRect(), x = e.clientX - b.left, i = Math.max(0, Math.min(n - 1, Math.round((x - L) / (W - L - R) * (n - 1)))), p = pts[i];
+      cur.setAttribute('x1', X(i)); cur.setAttribute('x2', X(i)); cur.style.display = ''; hov.setAttribute('cx', X(i)); hov.setAttribute('cy', Y(p.v)); hov.style.display = '';
+      const when = new Date(p.g ? p.g.t : p.t).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+      tip.innerHTML = p.start ? `<b style="color:${TCOL[lpTier(p.v)]}">${esc(lpTxt(p.v))}</b><div class="mute">Avant ta première partie analysée</div>` : `<b style="color:${TCOL[lpTier(p.v)]}">${esc(lpTxt(p.v))}</b><div>${p.g.place}<sup>e</sup> · <span style="color:${p.d >= 0 ? 'var(--c)' : 'var(--s)'}">${p.d >= 0 ? '+' : ''}${p.d} LP</span>${p.real ? '' : ' <span class="mute">(estimé)</span>'}</div><div class="mute">${esc(gameLabel(p.g))}</div><div class="mute">${when}</div>`;
+      tip.style.display = 'block';
+      const tx = X(i) + 14 + tip.offsetWidth > W ? X(i) - 14 - tip.offsetWidth : X(i) + 14;
+      tip.style.left = tx + 'px'; tip.style.top = Math.max(0, Math.min(H - tip.offsetHeight, Y(p.v) - tip.offsetHeight / 2)) + 'px';
+    };
+    s.onpointerleave = () => { cur.style.display = hov.style.display = 'none'; tip.style.display = 'none'; };
   };
   new ResizeObserver(draw).observe(s);
 }
@@ -768,7 +853,7 @@ function renderPlayer(ME, el, PL, keyError){
   const cur = Math.max(0, ...(ME.games || []).map(g => g.set || 0));
   const all = (ME.games || []).filter(g => g.set === cur), ranked = all.filter(g => g.q === 1100), G = ranked.length >= 5 ? ranked : all;
   all.forEach(g => g.aug = (g.aug || []).filter(Boolean));
-  const lpg = lpPerGame(ME, ranked), r = ME.rank;
+  const lpg = lpPerGame(ME, ranked), r = ME.rank, pts = lpSeries(ME, ranked, lpg);
   const avg = mean(G.map(g => g.place)), dist = [1,2,3,4,5,6,7,8].map(p => G.filter(g => g.place === p).length), mx = Math.max(1, ...dist);
   const known = Object.values(lpg), upd = ME.updated ? new Date(ME.updated) : null;
   const groups = {};
@@ -778,13 +863,11 @@ function renderPlayer(ME, el, PL, keyError){
   G.forEach(g => (g.aug || []).forEach(a => (augs[a] = augs[a] || []).push(g.place)));
   const augRows = Object.entries(augs).filter(([, ps]) => ps.length >= 2).map(([a, ps]) => { const s = idSlug(a, 'a'), o = s ? (AU[s] || {s, n: pretty(s)}) : {s: a, n: pretty(String(a).replace(/^DA_|^TFT\d*_|Augment_?/g, ''))}; return {o, n: ps.length, avg: mean(ps)}; }).sort((a, b) => a.avg - b.avg).slice(0, 8);
   el.innerHTML = bar + `
-    <div class="phead">
-      <div class="rankcard" style="--rc:${r ? TCOL[r.tier] : 'var(--mute)'}"><span class="small mute">${esc(ME.riotId)} · ${esc((ME.platform || '').toUpperCase())}</span>
-        <div class="rk">${esc(rankTxt(r))}${r ? `<small>${r.lp} LP</small>` : ''}</div>
-        ${r ? `<span class="small mute">${r.w + r.l} parties classées cette saison selon Riot</span>` : '<span class="small mute">Pas encore de rang cette saison.</span>'}
-        ${known.length ? `<span class="small">LP par partie (estimé) : <b style="color:${mean(known) >= 0 ? 'var(--c)' : 'var(--s)'}">${mean(known) >= 0 ? '+' : ''}${Math.round(mean(known))}</b> en moyenne sur ${known.length} partie${known.length > 1 ? 's' : ''}</span>` : ''}
-        <span class="small mute">Mis à jour ${upd ? upd.toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}) : '?'}</span></div>
-      <div class="card"><h3>Évolution des LP</h3><div class="fig" id="lpfig"><svg role="img" aria-label="Courbe de tes LP"></svg></div></div>
+    <div class="card lpcard" style="--rc:${r ? TCOL[r.tier] : 'var(--mute)'}">
+      <div class="lptitle"><h3>Évolution des LP</h3><span class="small mute">Mis à jour ${upd ? upd.toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}) : '?'}</span></div>
+      ${lpHead(ME, pts)}
+      <div class="fig" id="lpfig"><svg role="img" aria-label="Courbe de tes LP sur le set"></svg><div class="lptip"></div></div>
+      <p class="small mute" style="margin:6px 0 0">Courbe reconstituée depuis ton rang actuel et tes places (1re ≈ +40, 8e ≈ −40) ; les points mesurés par la mise à jour quotidienne remplacent l'estimation. Survole la courbe pour le détail de chaque partie.</p>
     </div>
     <div class="stats">${[['Parties analysées', G.length + (G === ranked ? ' classées' : '')], ['Place moy.', G.length ? avg.toFixed(2) : '–'], ['Top 4', G.length ? pc(G.filter(g => g.place <= 4).length / G.length) : '–'], ['Top 1', G.length ? pc(dist[0] / G.length) : '–'], ['Niveau moyen', G.length ? mean(G.map(g => g.lvl)).toFixed(1) : '–']].map(s => `<div class="stat"><span class="small mute">${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
     <div class="cols2">
@@ -798,7 +881,7 @@ function renderPlayer(ME, el, PL, keyError){
       return `<div class="game" style="--pc:${PCOL(g.place)}"><div class="gp">${g.place}<small>${g.place === 1 ? 'TOP 1' : g.place <= 4 ? 'TOP 4' : 'BOT 4'}</small></div><div>
         <div class="gmeta"><b>${esc(gameLabel(g))}</b><span>${esc(QN[g.q] || 'Autre mode')}</span><span>${new Date(g.t).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><span>Niv. ${g.lvl}</span><span>Fin en ${stageOf(g.round)}</span><span>${g.gold} PO restantes</span>${d !== undefined ? `<b style="color:${d >= 0 ? 'var(--c)' : 'var(--s)'}">${d >= 0 ? '+' : ''}${d} LP</b>` : ''}</div>
         <div class="gunits">${units.map(u => `<div class="unit">${por(u.s, '', u.st)}<span class="uits">${u.it.map(i => item(i)).join('')}</span></div>`).join('')}</div></div></div>`; }).join('') || '<p class="mute">Aucune partie trouvée.</p>'}`;
-  drawLP(ME);
+  drawLP(ME, pts);
 }
 
 window.renderProfile = renderProfile;
