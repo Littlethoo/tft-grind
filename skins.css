@@ -1,0 +1,116 @@
+/* ===== Styles japonais : data-skin = sakura | yoru (nuit japonaise) ===== */
+
+/* ---- commun : animations et détails ---- */
+#decor{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.logo .jp{font-size:15px;margin-left:8px;opacity:.85;letter-spacing:.1em}
+h1[data-k]{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1[data-k]::before{content:attr(data-k);font-size:.62em;padding:4px 8px;border-radius:4px;line-height:1;align-self:center}
+@supports (display:grid){
+  .row{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 55ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+  .row:hover{transform:translateY(-2px)}
+  .row{transition:transform .25s,border-color .25s,box-shadow .25s}
+  .por{transition:transform .18s,box-shadow .18s}
+  .por:hover{transform:translateY(-3px) scale(1.08);z-index:2}
+  .det{animation:unfold .45s cubic-bezier(.2,.7,.2,1) both;transform-origin:top}
+  @keyframes unfold{from{opacity:0;transform:scaleY(.94) translateY(-6px)}}
+  .row.open .tb{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes stamp{0%{transform:scale(1.9) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+  .hu{transition:transform .2s}.hu:hover{transform:translateY(-4px) scale(1.06);z-index:3}
+  .card,.trcard,.ch,.augrow{transition:transform .25s,box-shadow .25s}
+  .ch:hover,.trcard:hover{transform:translateY(-4px)}
+  .view.on{animation:fadein .4s ease both}
+  @keyframes fadein{from{opacity:0}}
+  .lvn b{animation:pop .5s both;animation-delay:calc(var(--i,0) * 60ms)}
+  @keyframes pop{from{transform:scale(.4);opacity:0}}
+}
+
+/* =========================================================
+   1) SAKURA — nuit d'Edo : encre indigo, laque vermillon, or, pétales
+   ========================================================= */
+html[data-skin=sakura]{--bg:#120f17;--bg2:#18131f;--panel:#1d1724;--panel2:#271e30;--line:#3a2c45;--ink:#f6eee6;--mute:#b4a5b8;--acc:#f28aa5;--s:#e2412f;--a:#e8973b;--b:#d9b45a;--c:#7bc6a4}
+[data-skin=sakura] body{font-family:'Zen Kaku Gothic New',Inter,sans-serif;background:
+  radial-gradient(1200px 500px at 85% -10%,rgba(226,65,47,.22),transparent 60%),
+  radial-gradient(900px 500px at -10% 30%,rgba(242,138,165,.10),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23f28aa5' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M0 40a40 40 0 0 1 80 0M10 40a30 30 0 0 1 60 0M20 40a20 20 0 0 1 40 0M30 40a10 10 0 0 1 20 0M-40 20a40 40 0 0 1 80 0M40 20a40 40 0 0 1 80 0M-30 20a30 30 0 0 1 60 0M50 20a30 30 0 0 1 60 0'/%3E%3C/g%3E%3C/svg%3E") ,#120f17;background-attachment:fixed}
+[data-skin=sakura] h1,[data-skin=sakura] h2,[data-skin=sakura] .cname,[data-skin=sakura] .logo,[data-skin=sakura] .chname,[data-skin=sakura] .rk{font-family:'Shippori Mincho B1',serif;letter-spacing:.02em}
+[data-skin=sakura] h1[data-k]::before{font-family:'Shippori Mincho B1',serif;background:var(--s);color:#fff;transform:rotate(-4deg);box-shadow:0 0 0 2px rgba(255,255,255,.15) inset}
+[data-skin=sakura] .top{background:rgba(18,15,23,.86);border-bottom:1px solid rgba(217,180,90,.35);box-shadow:0 1px 0 rgba(226,65,47,.5)}
+[data-skin=sakura] .logo i{background:var(--s);color:#fff;border-radius:50%;font-family:'Shippori Mincho B1',serif}
+[data-skin=sakura] .logo .jp{color:var(--b)}
+[data-skin=sakura] .nav a[aria-current=page]{border-bottom-color:var(--s);color:#fff}
+[data-skin=sakura] .patch b{border-color:rgba(217,180,90,.5);color:var(--b)}
+[data-skin=sakura] .row,[data-skin=sakura] .card,[data-skin=sakura] .side,[data-skin=sakura] .ch,[data-skin=sakura] .trcard,[data-skin=sakura] .augrow,[data-skin=sakura] .game{border-color:var(--line);border-radius:4px 14px 4px 14px;background:linear-gradient(160deg,rgba(255,255,255,.035),transparent 50%),var(--panel)}
+[data-skin=sakura] .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--s),var(--b));opacity:.0;transition:opacity .25s}
+[data-skin=sakura] .row:hover::before,[data-skin=sakura] .row.open::before{opacity:1}
+[data-skin=sakura] .row:hover{box-shadow:0 10px 30px rgba(226,65,47,.18);border-color:#5a3d4f}
+[data-skin=sakura] .row.open{border-color:var(--b)}
+[data-skin=sakura] .tb{border-radius:3px;font-family:'Shippori Mincho B1',serif;transform:rotate(-6deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 3px 10px rgba(0,0,0,.4)}
+[data-skin=sakura] .tb.s{background:var(--s)}
+[data-skin=sakura] .por{border-radius:50%}
+[data-skin=sakura] .gunits .por,[data-skin=sakura] .por.sm{border-radius:50%}
+[data-skin=sakura] .por:hover{box-shadow:0 0 0 3px rgba(242,138,165,.45),0 6px 16px rgba(0,0,0,.5)}
+[data-skin=sakura] .pill[aria-pressed=true]{background:rgba(226,65,47,.18);border-color:var(--s)}
+[data-skin=sakura] .chev{border-radius:50%}
+[data-skin=sakura] .lvn b{border-color:var(--s);background:#2a1c25;font-family:'Shippori Mincho B1',serif}
+[data-skin=sakura] ul.adv li::marker{color:var(--acc);content:"✿ "}
+[data-skin=sakura] .hx::after{background:#1a1420}
+[data-skin=sakura] .chtop{border-bottom-color:var(--cc)}
+[data-skin=sakura] .petal{position:absolute;top:-30px;width:calc(14px * var(--s));height:calc(10px * var(--s));background:radial-gradient(circle at 30% 30%,#ffe3ea,#f4a7b9 60%,#e57f99);border-radius:80% 0 80% 0;opacity:.75;animation:fall var(--t) linear infinite;animation-delay:var(--dl);filter:drop-shadow(0 0 2px rgba(244,167,185,.4))}
+@keyframes fall{0%{transform:translate(0,-5vh) rotate(0)}50%{transform:translate(calc(var(--x) * .6),50vh) rotate(220deg)}100%{transform:translate(var(--x),108vh) rotate(420deg)}}
+
+
+/* =========================================================
+   2) NUIT JAPONAISE (yoru) — pleine lune, lanternes, étoiles, temple
+   ========================================================= */
+html[data-skin=yoru]{--bg:#080d1f;--bg2:#0c1330;--panel:#0f1736;--panel2:#16204a;--line:#25315f;--ink:#eef1ff;--mute:#9aa6d1;--acc:#ffb35c;--s:#ff5b45;--a:#ffb35c;--b:#f5d68a;--c:#7fd8c4}
+[data-skin=yoru] body{font-family:'Zen Kaku Gothic New',Inter,sans-serif;background:
+  radial-gradient(circle at 86% 9%,#fff8df 0,#f5e3a8 46px,rgba(245,214,138,.35) 50px,rgba(245,214,138,.08) 130px,transparent 260px),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='300' viewBox='0 0 1600 300' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 300V215L260 120 420 70 560 125 800 215 1000 150 1600 230V300Z' fill='%23111a3f'/%3E%3Cpath d='M400 80 420 70 440 80 470 95 370 95Z' fill='%23e8ecff' fill-opacity='.18'/%3E%3Cg fill='%23060a19'%3E%3Cpath d='M0 300V255Q300 225 600 250T1200 245Q1400 235 1600 250V300Z'/%3E%3Cpath d='M1180 255V190h8v-10h-26l12-12h-6l14-12h-8l18-14h-12l20-16 20 16h-12l18 14h-8l14 12h-6l12 12h-26v10h8v65Z'/%3E%3Cpath d='M180 258V200h-30v-8h-14l-6-8h116l-6 8h-14v8h-30v58h-8v-58h-20v58Z'/%3E%3C/g%3E%3C/svg%3E") bottom/100% auto no-repeat fixed,
+  linear-gradient(180deg,#060a1a 0%,#0b1533 55%,#152049 100%);background-attachment:fixed;color:var(--ink)}
+[data-skin=yoru] h1,[data-skin=yoru] h2,[data-skin=yoru] .cname,[data-skin=yoru] .logo,[data-skin=yoru] .chname,[data-skin=yoru] .rk{font-family:'Shippori Mincho B1',serif;letter-spacing:.02em}
+[data-skin=yoru] h1{text-shadow:0 0 18px rgba(245,214,138,.25)}
+[data-skin=yoru] h1[data-k]::before{font-family:'Shippori Mincho B1',serif;background:radial-gradient(circle at 50% 40%,#ffcf7a,#ff7a3d 70%,#c4401f);color:#2a0d05;border-radius:40%/50%;padding:6px 10px;box-shadow:0 0 18px rgba(255,140,60,.7),0 0 40px rgba(255,140,60,.25)}
+[data-skin=yoru] .top{background:rgba(6,10,26,.82);border-bottom:1px solid rgba(245,214,138,.25);box-shadow:0 1px 18px rgba(0,0,0,.5)}
+[data-skin=yoru] .logo i{background:radial-gradient(circle at 50% 40%,#ffcf7a,#ff7a3d 75%);color:#2a0d05;border-radius:50%;box-shadow:0 0 14px rgba(255,140,60,.7);font-family:'Shippori Mincho B1',serif}
+[data-skin=yoru] .logo .jp{color:var(--b);text-shadow:0 0 10px rgba(245,214,138,.6)}
+[data-skin=yoru] .nav a[aria-current=page]{color:var(--b);border-bottom-color:var(--acc)}
+[data-skin=yoru] .patch b{border-color:rgba(245,214,138,.45);color:var(--b)}
+[data-skin=yoru] .row,[data-skin=yoru] .card,[data-skin=yoru] .side,[data-skin=yoru] .ch,[data-skin=yoru] .trcard,[data-skin=yoru] .augrow,[data-skin=yoru] .game{border-color:var(--line);border-radius:10px;background:linear-gradient(180deg,rgba(245,214,138,.05),transparent 40%),rgba(15,23,54,.86);backdrop-filter:blur(3px)}
+[data-skin=yoru] .row::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--b),transparent);opacity:.25;transition:opacity .25s}
+[data-skin=yoru] .row:hover::before,[data-skin=yoru] .row.open::before{opacity:1}
+[data-skin=yoru] .row:hover{box-shadow:0 12px 34px rgba(255,140,60,.15),0 0 0 1px rgba(255,179,92,.35);border-color:#3a4680}
+[data-skin=yoru] .row.open{border-color:var(--acc);box-shadow:0 0 30px rgba(255,140,60,.18)}
+[data-skin=yoru] .rowbg{opacity:.2;filter:saturate(.8) hue-rotate(200deg) brightness(.9)}
+[data-skin=yoru] .tb{border-radius:40%/50%;font-family:'Shippori Mincho B1',serif;box-shadow:0 0 14px currentColor}
+[data-skin=yoru] .tb.s{background:radial-gradient(circle at 50% 35%,#ff9a6a,#e0402b);color:#fff;box-shadow:0 0 18px rgba(255,91,69,.75)}
+[data-skin=yoru] .por{border-radius:50%}
+[data-skin=yoru] .por:hover{box-shadow:0 0 0 3px rgba(255,179,92,.5),0 0 18px rgba(255,140,60,.55)}
+[data-skin=yoru] .pill[aria-pressed=true]{background:rgba(255,179,92,.14);border-color:var(--acc);color:var(--b)}
+[data-skin=yoru] .chev{border-radius:50%}
+[data-skin=yoru] .lvn b{border-color:var(--acc);background:#1a1d3e;font-family:'Shippori Mincho B1',serif;box-shadow:0 0 10px rgba(255,140,60,.45)}
+[data-skin=yoru] .lvn::before{background:linear-gradient(90deg,var(--acc),var(--b))}
+[data-skin=yoru] ul.adv li::marker{color:var(--b);content:"☾ "}
+[data-skin=yoru] .hx{background:#25315f}[data-skin=yoru] .hx::after{background:#0d1430}
+[data-skin=yoru] #tip{background:#0d1430;border-color:#3a4680}
+/* décor : étoiles qui scintillent, lanternes qui montent, lucioles */
+[data-skin=yoru] .star{position:absolute;width:calc(2px * var(--s));height:calc(2px * var(--s));border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+[data-skin=yoru] .lantern{position:absolute;bottom:-60px;width:calc(16px * var(--s));height:calc(22px * var(--s));border-radius:45%/50%;background:radial-gradient(circle at 50% 40%,#ffe2a0,#ff8a3d 55%,#c4401f);box-shadow:0 0 calc(18px * var(--s)) rgba(255,140,60,.75),0 0 calc(50px * var(--s)) rgba(255,140,60,.25);opacity:.85;animation:rise-l var(--t) linear infinite;animation-delay:var(--dl)}
+[data-skin=yoru] .lantern::before,[data-skin=yoru] .lantern::after{content:"";position:absolute;left:22%;right:22%;height:12%;background:#3a1406;border-radius:2px}
+[data-skin=yoru] .lantern::before{top:-6%}[data-skin=yoru] .lantern::after{bottom:-6%}
+@keyframes rise-l{0%{transform:translate(0,0) rotate(-4deg);opacity:0}8%{opacity:.85}50%{transform:translate(calc(var(--x) * .5),-55vh) rotate(4deg)}92%{opacity:.7}100%{transform:translate(var(--x),-112vh) rotate(-3deg);opacity:0}}
+[data-skin=yoru] .fly{position:absolute;width:4px;height:4px;border-radius:50%;background:#d8ff8a;box-shadow:0 0 8px #d8ff8a,0 0 16px rgba(216,255,138,.6);animation:fly var(--t) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes fly{0%{transform:translate(0,0);opacity:.1}30%{opacity:1}60%{opacity:.3}100%{transform:translate(var(--x),-120px);opacity:.9}}
+
+/* sélecteur de style */
+.skinpick{display:flex;gap:4px;align-items:center}
+.skinpick button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;font:700 13px/1 'Zen Kaku Gothic New',sans-serif;padding:0}
+.skinpick button[aria-pressed=true]{border-color:currentColor;transform:scale(1.12)}
+.skinpick [data-s=sakura]{background:#e2412f;color:#fff}
+.skinpick [data-s=yoru]{background:radial-gradient(circle at 60% 35%,#f5d68a 0 5px,#16204a 6px);color:#f5d68a;box-shadow:0 0 8px rgba(245,214,138,.5)}
+
+html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after{animation:none!important;transition:none!important}
+html[data-anim=off] #decor{display:none}
+.skinpick [data-a]{background:transparent;color:var(--mute);border:2px solid var(--line)}
+.skinpick [data-a][aria-pressed=true]{color:var(--ink);border-color:var(--acc);transform:none}

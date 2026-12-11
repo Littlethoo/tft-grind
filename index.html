@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFT Set 19 grind</title>
+<meta name="claude:search" content="Guide TFT Set 19 en français pour grimper en classé : tier list des compositions méta avec plateau, items, augments, courbe de niveaux et plan de jeu, inspiré de Mobalytics et OP.GG. Inclut un recommandeur de compo selon tes composants, la base des champions, traits, items et augments avec images officielles, et un suivi de tes placements. Interface sombre façon site de stats gaming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Dela+Gothic+One&family=Noto+Serif+JP:wght@600;900&display=swap">
+<script>{let s;try{s=new URLSearchParams(location.search).get("skin")||localStorage.getItem("t19-skin")}catch(e){}document.documentElement.dataset.skin=["sakura","yoru"].includes(s)?s:"sakura";try{document.documentElement.dataset.anim=localStorage.getItem("t19-anim")||"on"}catch(e){}}</script>
+<style>
+/* VOICE  gaming stats site (Mobalytics / OP.GG / DPM), dense, dark, made for long ranked sessions
+   IDEA   a comp tier list where each row is a team: tier, name, active traits, the 8-9 units with stars and items, opening into the full guide
+   PICTURE the champion portraits and the hex board, HD official art, carry splash glowing behind each row
+   COLOUR dark slate ground, tier colours S red A orange B yellow C green, TFT cost colours on portraits, cyan accent
+   TYPE   Barlow Condensed for titles and numbers, Inter for text
+   LAYOUT laptop: filter sidebar + list; phone: filters fold above the list, rows wrap their units */
+:root{color-scheme:dark;--bg:#0b0d12;--bg2:#10131a;--panel:#151922;--panel2:#1b2030;--line:#262c3b;--ink:#e9ecf3;--mute:#8d95aa;--acc:#22d3ee;--s:#ff4655;--a:#ff9f1a;--b:#f7d038;--c:#3ddc84;--c1:#8a94a6;--c2:#1fb35a;--c3:#2f8cff;--c4:#b04cff;--c5:#f5b400;--c7:#ff4f9b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit}
+img{max-width:100%}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:0 max(3vw,16px);min-height:60px;background:rgba(11,13,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc),#7c5cff);display:grid;place-items:center;font-style:normal;font-size:16px;color:#0b0d12}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 auto;align-self:stretch}
+.nav a{flex:none;display:flex;align-items:center;padding:0 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:2px solid transparent;min-height:44px}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+.patch{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);white-space:nowrap}
+.patch b{color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.wrap{max-width:1320px;margin:0 auto;padding:22px max(3vw,16px) 40px}
+.view{display:none}
+.view.on{display:block}
+h1,h2,h3{margin:0}
+h1{font:700 clamp(30px,3.4vw,40px)/1.05 'Barlow Condensed',sans-serif;letter-spacing:.01em}
+h2{font:700 24px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.01em}
+h3{font-size:15px;font-weight:700}
+.sub{color:var(--mute);margin:6px 0 18px;max-width:70ch}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.layout{display:grid;gap:20px}
+@media(min-width:1000px){.layout{grid-template-columns:270px minmax(0,1fr);align-items:start}.side{position:sticky;top:78px;max-height:calc(100vh - 90px);overflow:auto}}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:16px}
+.side h3{font-size:12px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.field{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px}
+.field:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;min-height:38px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mute)}
+.pill:hover{color:var(--ink)}
+.pill[aria-pressed=true]{background:rgba(34,211,238,.12);border-color:var(--acc);color:var(--ink)}
+.tierpill[data-t=s][aria-pressed=true]{border-color:var(--s);background:rgba(255,70,85,.14)}
+.tierpill[data-t=a][aria-pressed=true]{border-color:var(--a);background:rgba(255,159,26,.14)}
+.tierpill[data-t=b][aria-pressed=true]{border-color:var(--b);background:rgba(247,208,56,.12)}
+.tierpill[data-t=c][aria-pressed=true]{border-color:var(--c);background:rgba(61,220,132,.12)}
+.comps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cmp{position:relative;padding:0;border:1px solid var(--line);background:var(--bg2);border-radius:8px;aspect-ratio:1;cursor:pointer;overflow:hidden}
+.cmp img{width:100%;height:100%;display:block;opacity:.45}
+.cmp.has{border-color:var(--acc)}
+.cmp.has img{opacity:1}
+.cmp b{position:absolute;right:2px;bottom:1px;font:700 15px/1 'Barlow Condensed',sans-serif;text-shadow:0 1px 2px #000}
+.listhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tiergroup{margin-bottom:18px}
+.tg{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:700 18px/1 'Barlow Condensed',sans-serif;color:var(--mute)}
+.tb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;font:700 22px/1 'Barlow Condensed',sans-serif;color:#0b0d12;flex:none}
+.tb.s{background:var(--s);color:#fff}.tb.a{background:var(--a)}.tb.b{background:var(--b)}.tb.c{background:var(--c)}
+.row{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.row:hover{border-color:#36405a}
+.row.open{border-color:var(--acc)}
+.rowbg{position:absolute;inset:0 0 auto auto;width:55%;height:100%;max-height:150px;object-fit:cover;opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.rowbtn{position:relative;display:grid;grid-template-columns:auto minmax(150px,220px) minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:12px 14px;background:none;border:0;text-align:left;cursor:pointer}
+.cname{font:700 21px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.01em}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.tag.easy{color:var(--c)}.tag.medium{color:var(--b)}.tag.hard{color:var(--s)}
+.tr-mini{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.units{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:flex-start}
+.unit{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:54px}
+.por{position:relative;width:50px;height:50px;border-radius:9px;border:2px solid var(--cc);background:#222838 center/cover;overflow:hidden;display:grid;place-items:center;font:700 11px/1 Inter;color:#fff;cursor:pointer;padding:0;flex:none}
+.por img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.por.lg{width:64px;height:64px;border-radius:11px}
+.por.sm{width:38px;height:38px;border-radius:7px}
+.stars{position:absolute;top:-8px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:-1px;color:var(--cc);text-shadow:0 0 3px #000,0 0 2px #000;z-index:1;pointer-events:none}
+.lock{position:absolute;right:-3px;top:-3px;width:16px;height:16px;border-radius:50%;background:#0b0d12;border:1px solid var(--line);display:grid;place-items:center;font-size:9px;z-index:1}
+.uits{display:flex;gap:1px;min-height:16px}
+.it{position:relative;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:3px;background:#2a3142;overflow:hidden;font:700 7px/1 Inter;color:#cfd5e2;flex:none;cursor:help;vertical-align:middle}
+.it img{position:absolute;inset:0;width:100%;height:100%}
+.it.md{width:30px;height:30px;border-radius:6px;font-size:9px}
+.it.lg{width:40px;height:40px;border-radius:7px;font-size:10px}
+.chev{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);color:var(--mute);transition:transform .2s}
+.row.open .chev{transform:rotate(180deg);color:var(--acc)}
+.trc{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border-radius:6px;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line);color:var(--mute);cursor:help;white-space:nowrap}
+.trc img{width:18px;height:18px}
+.trc.l1{background:linear-gradient(135deg,#6b4428,#a06a3c);color:#fff;border-color:transparent}
+.trc.l2{background:linear-gradient(135deg,#5d6876,#9aa6b3);color:#fff;border-color:transparent}
+.trc.l3{background:linear-gradient(135deg,#8a6a12,#e0b43a);color:#fff;border-color:transparent}
+.trc.l4{background:linear-gradient(135deg,#3aa7c9,#b46ae0);color:#fff;border-color:transparent}
+.trc.off{opacity:.55}
+.det{position:relative;border-top:1px solid var(--line);padding:18px;display:grid;gap:16px;background:var(--bg2)}
+.dgrid{display:grid;gap:16px}
+@media(min-width:900px){.dgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin-bottom:10px}
+.desc{margin:0;color:#c9cfdc}
+.board{position:relative;width:100%;max-width:620px;aspect-ratio:2/1;margin:6px auto 0}
+.hx{position:absolute;width:13.333%;height:30.77%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#1d2230}
+.hx::after{content:"";position:absolute;inset:4%;clip-path:inherit;background:#141823}
+.hu{position:absolute;width:13.333%;height:30.77%;padding:0;border:0;background:none;cursor:pointer}
+.hu .rim{position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--cc)}
+.hu .face{position:absolute;inset:5%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#222838;display:grid;place-items:center;font:700 12px/1 Inter;color:#fff;overflow:hidden}
+.hu .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hu .stars{top:-9%;font-size:clamp(10px,1.3vw,14px)}
+.hu .uits{position:absolute;left:0;right:0;bottom:-7%;justify-content:center}
+.hu .it{width:clamp(14px,1.9vw,20px);height:clamp(14px,1.9vw,20px)}
+.hu .lock{right:4%;top:12%}
+.carry{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.carry:last-child{border:0;padding-bottom:0}
+.carry:first-of-type{padding-top:0}
+.cits{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.alt{display:flex;gap:3px;align-items:center;padding-left:8px;border-left:1px solid var(--line);margin-left:2px}
+.lv{display:flex;gap:0;overflow-x:auto;padding:4px 0}
+.lvn{flex:1 0 74px;text-align:center;position:relative}
+.lvn::before{content:"";position:absolute;top:19px;left:0;right:0;height:2px;background:var(--line)}
+.lvn:first-child::before{left:50%}.lvn:last-child::before{right:50%}
+.lvn b{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--panel2);border:2px solid var(--acc);font:700 18px/1 'Barlow Condensed',sans-serif}
+.lvn .st{display:block;font-weight:700;margin-top:5px}
+.lvn .g{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
+.lvn .n{display:block;font-size:11px;color:var(--a);line-height:1.25;margin-top:2px}
+ul.adv{margin:0;padding-left:18px;color:#c9cfdc}
+ul.adv li{margin-bottom:6px}
+ul.adv li::marker{color:var(--acc)}
+.aug{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.aug+.aug{border-top:1px solid var(--line)}
+.aimg{width:40px;height:40px;border-radius:8px;flex:none;background:#2a3142;display:grid;place-items:center;font:700 10px/1 Inter;overflow:hidden}
+.aimg img{width:100%;height:100%}
+.rar{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;white-space:nowrap;margin-left:4px}
+.r1{background:#c9d1d9;color:#111}.r2{background:#e7b923;color:#111}.r3{background:linear-gradient(90deg,#7fe3ff,#e48bff);color:#111}
+.augtier{font-size:12px;color:var(--mute);font-weight:600;margin:12px 0 2px}
+.augtier:first-child{margin-top:0}
+.cols2{display:grid;gap:16px}
+@media(min-width:700px){.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mini{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.chtop{position:relative;height:112px;background:#1b2030 center/cover;border-bottom:3px solid var(--cc)}
+.chtop img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.chtop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(21,25,34,.95))}
+.chname{position:absolute;left:12px;bottom:8px;z-index:1;font:700 22px/1 'Barlow Condensed',sans-serif}
+.cost{position:absolute;right:10px;top:10px;z-index:1;background:rgba(11,13,18,.8);border:1px solid var(--cc);color:var(--ink);border-radius:6px;padding:2px 8px;font-weight:700;font-size:13px}
+.chbody{padding:12px;display:grid;gap:8px}
+.chbody p{margin:0;font-size:13px;color:#c9cfdc;white-space:pre-line}
+.unl{font-size:13px;background:rgba(255,159,26,.1);border:1px solid rgba(255,159,26,.35);border-radius:8px;padding:7px 9px;color:#ffd39a}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.toolbar .field{flex:1 1 220px;width:auto}
+.costh{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font:700 22px/1 'Barlow Condensed',sans-serif}
+.costh i{width:14px;height:14px;border-radius:4px;background:var(--cc)}
+.trcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.trh{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.trh img{width:30px;height:30px;background:#2a3142;border-radius:7px;padding:4px}
+.bps{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
+.bps li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.bps b{display:inline-grid;place-items:center;height:22px;border-radius:5px;background:var(--panel2);font-weight:700}
+.craftwrap{display:grid;gap:16px}
+@media(min-width:960px){.craftwrap{grid-template-columns:auto minmax(0,1fr);align-items:start}}
+.scroll{overflow-x:auto}
+.craft{border-collapse:separate;border-spacing:3px}
+.craft th,.craft td{padding:0;text-align:center}
+.craft th .it{opacity:.9}
+.craft td button{padding:0;border:2px solid transparent;border-radius:9px;background:none;cursor:pointer;display:block}
+.craft td button.sel,.craft td button:hover{border-color:var(--acc)}
+.iinfo{position:sticky;top:78px}
+.augrow{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px;align-items:start;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.grade{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;font:700 20px/1 'Barlow Condensed',sans-serif;color:#0b0d12;background:var(--mute)}
+.grade.gS{background:var(--s);color:#fff}.grade.gA{background:var(--a)}.grade.gB{background:var(--b)}.grade.gC{background:var(--c)}
+.augrow .aimg{width:48px;height:48px}
+.places{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:12px 0}
+.places button{min-height:50px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font:700 24px/1 'Barlow Condensed',sans-serif;cursor:pointer}
+.places button:hover{border-color:var(--acc)}
+.places .p1{background:linear-gradient(135deg,#c99a1a,#f5c542);color:#111;border:0}
+.places .p2,.places .p3,.places .p4{color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 clamp(26px,3.4vw,34px)/1.1 'Barlow Condensed',sans-serif}
+.strip{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.strip i{flex:1 1 0;max-width:20px;border-radius:3px 3px 0 0;background:#3a4357}
+.strip i.t4{background:var(--acc)}.strip i.w{background:var(--b)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{min-height:42px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-weight:600}
+.btn.warn{border-color:var(--s);color:#fff;background:rgba(255,70,85,.2)}
+.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+#tip{position:fixed;z-index:60;max-width:min(340px,calc(100vw - 20px));background:#0f1219;border:1px solid #303850;border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.45;pointer-events:none;display:none;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#tip h4{margin:0 0 3px;font-size:15px;display:flex;gap:8px;align-items:center}
+#tip .mute{font-size:12px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.phead{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+@media(min-width:900px){.phead{grid-template-columns:minmax(260px,1fr) minmax(0,2fr)}}
+.rankcard{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:6px;align-content:start}
+.rk{font:700 34px/1 'Barlow Condensed',sans-serif;color:var(--rc,var(--ink))}
+.rk small{font-size:22px;color:var(--ink);margin-left:6px}
+.fig{position:relative;height:220px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px Inter;fill:var(--mute)}
+.dist{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:130px}
+.dist div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:12px;color:var(--mute)}
+.dist i{display:block;width:100%;border-radius:4px 4px 0 0;background:#3a4357;min-height:2px}
+.dist .t4 i{background:var(--acc)}.dist .w i{background:var(--b)}
+.dist b{font:700 16px/1 'Barlow Condensed',sans-serif;color:var(--ink)}
+.ins{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ins:first-of-type{border-top:0;padding-top:0}
+.sev{width:10px;border-radius:5px;background:var(--c)}
+.sev.warn{background:var(--a)}.sev.bad{background:var(--s)}
+.ins b{display:block;margin-bottom:2px}
+.ins p{margin:0;color:#c9cfdc;font-size:14px}
+.ins{padding:16px 0}.ins .ihd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}.ins .ihd b{margin:0;font-size:16px}
+.itag{font:700 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 7px;border-radius:5px;background:rgba(61,220,132,.15);color:var(--c)}
+.itag.warn{background:rgba(240,199,94,.15);color:var(--a)}.itag.bad{background:rgba(255,90,106,.15);color:var(--s)}
+.icomp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px}.icomp .por{width:38px;height:38px}.icomp .por.cy{outline:2px solid var(--b);outline-offset:1px}
+.golink{margin-left:auto;background:none;border:1px solid var(--line);color:var(--acc);border-radius:7px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer}.golink:hover{border-color:var(--acc)}
+.isub{margin:10px 0 3px;font:700 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.ilist{margin:0;padding-left:18px;font-size:14px;color:#c9cfdc}.ilist li{margin:3px 0}.ilist.todo li::marker{content:'→ ';color:var(--acc)}
+.game{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:10px;margin-bottom:6px}
+.gp{font:700 30px/1 'Barlow Condensed',sans-serif;color:var(--pc);text-align:center}
+.gp small{display:block;font:500 11px/1.3 Inter;color:var(--mute)}
+.gmeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mute);margin-bottom:6px}
+.gmeta b{color:var(--ink);font-weight:600}
+.gunits{display:flex;flex-wrap:wrap;gap:4px}
+.gunits .unit{width:42px}
+.gunits .por{width:40px;height:40px;border-radius:7px}
+.setup ol{margin:8px 0 0;padding-left:20px;color:#c9cfdc}
+.setup li{margin-bottom:8px}
+.setup code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+@media(max-width:760px){.top{position:static}.rowbtn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rowbtn .units{grid-column:1/-1;order:3}.rowbg{width:100%;opacity:.1}.unit{width:46px}.por{width:44px;height:44px}.det{padding:12px}.patch span{display:none}}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+<link rel="stylesheet" href="skins.css">
+</head>
+<body>
+<div id="decor" aria-hidden="true"></div>
+<header class="top">
+  <a class="logo" href="#compos"><i>19</i>TFT GRIND<span class="jp">道場</span></a>
+  <nav class="nav" id="nav">
+    <a href="#compos">Compos</a>
+    <a href="#champions">Champions</a>
+    <a href="#traits">Traits</a>
+    <a href="#items">Objets</a>
+    <a href="#augments">Augments</a>
+    <a href="#suivi">Mon profil</a>
+  </nav>
+  <div class="skinpick" role="group" aria-label="Style du site"><button type="button" data-s="sakura" title="Sakura">桜</button><button type="button" data-s="yoru" title="Nuit japonaise">夜</button><button type="button" data-a="1" title="Animations">動</button></div>
+  <div class="patch"><b id="patch">Patch 19.1</b><span id="upd"></span></div>
+</header>
+
+<main class="wrap">
+<section class="view" id="v-compos">
+  <div class="layout">
+    <aside class="side" aria-label="Filtres">
+      <div><h3>Rechercher</h3><input class="field" id="q" type="search" placeholder="Compo, champion, trait…" aria-label="Rechercher une compo"></div>
+      <div><h3>Tier</h3><div class="pills" id="fTier"></div></div>
+      <div><h3>Style de jeu</h3><div class="pills" id="fStyle"></div></div>
+      <div><h3>Difficulté</h3><div class="pills" id="fDiff"></div></div>
+      <div><h3>Mes composants</h3><p class="small mute" style="margin:0 0 8px">Clic pour ajouter, clic droit pour retirer. Les compos sont triées selon tes objets.</p><div class="comps" id="compRow"></div><button class="btn small" id="compReset" type="button" style="margin-top:8px;width:100%">Vider mes composants</button></div>
+    </aside>
+    <div>
+      <div class="listhead"><div><h1 data-k="編成">Meilleures compos du patch</h1><p class="sub" style="margin-bottom:0">Clique une compo pour son plateau, ses objets, ses augments et son plan de jeu.</p></div><span class="small mute" id="count"></span></div>
+      <div id="list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-champions">
+  <h1 data-k="英雄">Champions</h1>
+  <p class="sub">Tous les champions du set, classés par coût. Ceux marqués d'un cadenas se débloquent en cours de partie : la condition est indiquée.</p>
+  <div class="toolbar"><input class="field" id="cq" type="search" placeholder="Nom, trait, capacité…" aria-label="Rechercher un champion"><div class="pills" id="costChips"></div></div>
+  <div id="champList"></div>
+</section>
+
+<section class="view" id="v-traits">
+  <h1 data-k="特性">Traits</h1>
+  <p class="sub">Effets et paliers de chaque trait, avec les champions qui le portent.</p>
+  <div class="toolbar"><input class="field" id="tq" type="search" placeholder="Chercher un trait…" aria-label="Rechercher un trait"></div>
+  <div class="grid" id="traitList"></div>
+</section>
+
+<section class="view" id="v-items">
+  <h1 data-k="道具">Objets</h1>
+  <p class="sub">Croise deux composants pour obtenir l'objet. Clique une case pour voir son effet et les compos qui l'utilisent.</p>
+  <div class="craftwrap">
+    <div class="scroll card" style="padding:10px"><table class="craft" id="craft"></table></div>
+    <div class="card iinfo" id="itinfo"></div>
+  </div>
+  <h2 style="margin:28px 0 12px">Artefacts et objets spéciaux</h2>
+  <div class="grid" id="specials"></div>
+</section>
+
+<section class="view" id="v-augments">
+  <h1 data-k="強化">Augments</h1>
+  <p class="sub">Les augments notés S et A, et tous ceux recommandés par au moins une compo.</p>
+  <div class="toolbar">
+    <input class="field" id="aq" type="search" placeholder="Chercher un augment…" aria-label="Rechercher un augment">
+    <div class="pills" id="aRar"></div>
+    <div class="pills" id="aGrade"></div>
+  </div>
+  <div id="augList"></div>
+</section>
+
+<section class="view" id="v-suivi">
+  <h1 data-k="戦績">Mon profil</h1>
+  <div id="profile"></div>
+  <h2 style="margin:30px 0 6px">Suivi manuel</h2>
+  <p class="sub">Pour noter une partie à la main (utile tant que le profil Riot n'est pas branché). Ces notes restent dans ce navigateur.</p>
+  <div class="cols2">
+    <div class="card">
+      <h3>Nouvelle partie</h3>
+      <label class="small mute" for="gComp">Compo jouée</label>
+      <select class="field" id="gComp" style="margin-top:4px"></select>
+      <div class="places" id="places"></div>
+      <p class="small mute" id="gMsg" style="margin:0">Clique ta place finale pour enregistrer la partie.</p>
+    </div>
+    <div class="card">
+      <h3>Mes stats</h3>
+      <div class="stats" id="stats"></div>
+      <div class="strip" id="strip" aria-label="Tes 30 dernières places"></div>
+      <p class="small mute" style="margin:0 0 10px">30 dernières parties. Jaune : top 1, cyan : top 4.</p>
+      <button class="btn" id="undo" type="button">Annuler la dernière</button>
+      <button class="btn" id="wipe" type="button">Tout effacer</button>
+    </div>
+  </div>
+  <div class="card scroll" style="margin-top:16px"><h3>Par compo</h3><table class="tbl" id="perComp"></table></div>
+  <h2 style="margin:28px 0 12px">Les bases pour grimper</h2>
+  <div class="tips" id="tips"></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Compos et guides : <a href="https://mobalytics.gg/tft/team-comps">Mobalytics</a> (compos de leurs experts Challenger), traduits en français. Noms, descriptions d'augments et images : Data Dragon de Riot Games. Site non officiel, sans lien avec Riot Games. <span id="ver"></span></p>
+  <p class="small mute">TFT Grind n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques commerciales ou déposées de Riot Games, Inc.</p>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="dd.js"></script>
+<script src="fr.js"></script>
+<script src="img-i.js"></script>
+<script src="img-t.js"></script>
+<script src="moi.js"></script>
+<script>
+{
+const D = window.TFT || {champs:[],traits:[],items:[],augs:[],comps:[]};
+const DD = window.DD || {c:{},t:{},i:{},a:{}};
+const FR = window.FR || {};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').trim().replace(/^[-*•\s]+/, '').replace(/[*\s]+$/, '').trim();
+const NFR = {}; for (const k in FR) NFR[norm(k)] = FR[k];
+const tl = s => { const k = norm(s); return norm(NFR[k] || k); };
+const lines = t => String(t || '').split('\n').map(norm).filter(Boolean).map(tl);
+D.comps.forEach(c => { c.en = c.n; c.n = tl(c.n); });
+const para = t => lines(t).join('\n');
+const pretty = s => String(s).replace(/[-_]+/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
+const ini = n => String(n).replace(/\(.*\)/, '').split(/[\s'.&-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+const CH = {}; D.champs.forEach(c => CH[c.s] = c);
+const TR = {}; D.traits.forEach(t => TR[t.s] = t);
+const IT = {}; D.items.forEach(i => IT[i.s] = i);
+const AU = {}; D.augs.forEach(a => { AU[a.s] = a; AU[a.n] = a; });
+const imgSlug = s => { if (DD.c[s]) return s; const b = s.split('-')[0]; return DD.c[b] ? b : null; };
+const cName = s => DD.c[s]?.n || CH[s]?.n || pretty(s);
+const tName = s => DD.t[s]?.n || TR[s]?.n || pretty(s);
+const iName = s => DD.i[s]?.n || IT[s]?.n || pretty(s);
+const aName = a => (DD.a[a.s]?.n) || tl(a.n);
+const aDesc = a => (DD.a[a.s]?.d) || tl(a.d);
+const cImg = s => { const k = imgSlug(s); return k ? `<img src="img/c/${k}.png" alt="" loading="lazy">` : ''; };
+const IMGI = window.IMGI || {}, IMGT = window.IMGT || {};
+const iImg = s => { const k = s.replace(/'/g, ''); return IMGI[k] ? `<img src="${IMGI[k]}" alt="">` : ''; };
+const tImg = s => IMGT[s] ? `<img src="${IMGT[s]}" alt="">` : '';
+const aImg = a => DD.a[a.s] ? `<img src="img/a/${a.s}.png" alt="" loading="lazy">` : esc(ini(aName(a)));
+const STYLE = {'5-slow-roll':'Reroll niv. 5','6-slow-roll':'Reroll niv. 6','7-slow-roll':'Reroll niv. 7','fast-8':'Fast 8','fast-9':'Fast 9'};
+const DIFF = {easy:'Facile', medium:'Moyen', hard:'Difficile'};
+const RAR = {1:'Argent', 2:'Or', 3:'Prismatique'};
+const BASE = ['bf-sword','recurve-bow','needlessly-large-rod','tear-of-the-goddess','chain-vest','negatron-cloak','giants-belt','sparring-gloves','spatula','frying_pan'].filter(s => IT[s]);
+const store = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+const item = (s, cls = '') => `<span class="it ${cls}" data-it="${esc(s)}" tabindex="0" aria-label="${esc(iName(s))}">${esc(ini(iName(s)))}${iImg(s)}</span>`;
+const por = (s, cls = '', star = 1) => { const c = CH[s] || {c:1}; return `<button type="button" class="por ${cls}" style="--cc:var(--c${c.c})" data-ch="${esc(s)}" aria-label="${esc(cName(s))}">${esc(ini(cName(s)))}${cImg(s)}${star > 1 ? `<span class="stars">${'★'.repeat(star)}</span>` : ''}${c.u ? '<span class="lock" aria-hidden="true">🔒</span>' : ''}</button>`; };
+
+function traitsOf(board){
+  const seen = new Set(), n = {};
+  board.forEach(u => { if (seen.has(u[0])) return; seen.add(u[0]); (CH[u[0]]?.t || []).forEach(t => n[t] = (n[t] || 0) + 1); });
+  return Object.entries(n).filter(([s]) => TR[s]).map(([s, k]) => {
+    const bps = [...new Set(TR[s].b.map(b => b[0]))], lvl = bps.filter(b => b <= k).length, next = bps.find(b => b > k);
+    const cls = !lvl ? 'off' : bps.length === 1 ? 'l3' : lvl === bps.length ? (bps.length >= 4 ? 'l4' : 'l3') : lvl === 1 ? 'l1' : 'l2';
+    return {s, k, lvl, next, cls};
+  }).sort((a, b) => (b.lvl > 0) - (a.lvl > 0) || b.lvl - a.lvl || b.k - a.k);
+}
+const trChip = (t, compact) => `<span class="trc ${t.cls}" data-tr="${esc(t.s)}" tabindex="0" aria-label="${esc(tName(t.s))}">${tImg(t.s)}${t.k}${t.lvl ? '' : '/' + t.next}${compact && DD.t[t.s] ? '' : ' ' + esc(tName(t.s))}</span>`;
+
+/* ---------- compos ---------- */
+const NEED = {};
+D.comps.forEach(c => { const n = {}; c.board.forEach(u => u[3].forEach(s => (IT[s]?.f || []).forEach(f => n[f] = (n[f] || 0) + 1))); NEED[c.id] = n; });
+let have = store.get('t19-have', {});
+let open = store.get('t19-open', null);
+const F = {t: new Set(), s: new Set(), d: new Set()};
+const score = c => { let s = 0; for (const k in have) s += Math.min(have[k], NEED[c.id][k] || 0); return s; };
+const carryOf = c => (c.board.slice().sort((a, b) => b[3].length - a[3].length || (CH[b[0]]?.c || 0) - (CH[a[0]]?.c || 0))[0] || [])[0];
+/* noms de compos comme les joueurs les disent : carry + trait principal (noms officiels du jeu) */
+{
+  const bigTraits = c => traitsOf(c.board).filter(t => t.lvl && new Set(TR[t.s].b.map(b => b[0])).size > 1);
+  const nm = (c, k) => { const t = bigTraits(c); return [cName(carryOf(c)), ...t.slice(0, k).map(x => tName(x.s))].join(' '); };
+  D.comps.forEach(c => { c.fr = c.n; c.n = nm(c, 1); });
+  const dup = () => { const m = {}; D.comps.forEach(c => (m[c.n] = m[c.n] || []).push(c)); return Object.values(m).filter(a => a.length > 1); };
+  dup().forEach(a => a.forEach(c => c.n = nm(c, 2)));
+  dup().forEach(a => a.forEach(c => c.n += ' (' + (STYLE[c.ps] || c.ps) + ')'));
+}
+const SEARCH = {};
+D.comps.forEach(c => SEARCH[c.id] = [c.n, c.en, c.fr, ...c.board.flatMap(u => [cName(u[0]), CH[u[0]]?.n]), ...traitsOf(c.board).flatMap(t => [tName(t.s), TR[t.s].n])].join(' ').toLowerCase());
+
+function pillSet(el, opts, key){
+  $(el).innerHTML = opts.map(([v, l]) => `<button type="button" class="pill ${key === 't' ? 'tierpill' : ''}" data-v="${esc(v)}" data-t="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('.pill'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); F[key][on ? 'add' : 'delete'](b.dataset.v); renderList(); });
+}
+pillSet('#fTier', [['s','Tier S'],['a','Tier A'],['b','Tier B'],['c','Tier C']], 't');
+pillSet('#fStyle', [...new Set(D.comps.map(c => c.ps))].map(s => [s, STYLE[s] || s]), 's');
+pillSet('#fDiff', [['easy','Facile'],['medium','Moyen'],['hard','Difficile']], 'd');
+
+function rowHTML(c, i = 0){
+  const carry = carryOf(c), k = imgSlug(carry || '');
+  const tr = traitsOf(c.board).filter(t => t.lvl).slice(0, 6);
+  const units = c.board.slice().sort((a, b) => (CH[a[0]]?.c || 0) - (CH[b[0]]?.c || 0));
+  const sc = score(c);
+  return `<article class="row${open === c.id ? ' open' : ''}" data-id="${esc(c.id)}" style="--d:${Math.min(i, 8)}">
+    ${k ? `<img class="rowbg" src="img/s/${k}.png" alt="" loading="lazy">` : ''}
+    <div class="rowbtn" role="button" tabindex="0" aria-expanded="${open === c.id}">
+      <span class="tb ${c.tier}">${c.tier.toUpperCase()}</span>
+      <div><div class="cname">${esc(c.n)}</div><div class="tags"><span class="tag">${esc(STYLE[c.ps] || c.ps)}</span><span class="tag ${c.diff}">${esc(DIFF[c.diff] || c.diff)}</span>${sc ? `<span class="tag" style="color:var(--acc)">${sc} composant${sc > 1 ? 's' : ''} en commun</span>` : ''}</div><div class="tr-mini">${tr.map(t => trChip(t, true)).join('')}</div></div>
+      <div class="units">${units.map(u => `<div class="unit">${por(u[0], '', u[1])}<span class="uits">${u[3].map(s => item(s)).join('')}</span></div>`).join('')}</div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </div>
+    ${open === c.id ? detailHTML(c) : ''}
+  </article>`;
+}
+
+function boardHTML(board){
+  let h = '';
+  for (let r = 0; r < 4; r++) for (let col = 0; col < 7; col++) h += `<span class="hx" style="left:${(col + (r % 2 ? .5 : 0)) * 13.333}%;top:${r * 23.077}%"></span>`;
+  board.forEach(([s, star, pos, its]) => {
+    const i = Math.max(0, pos - 1), r = Math.floor(i / 7) % 4, col = i % 7, c = CH[s] || {c:1};
+    h += `<button type="button" class="hu" data-ch="${esc(s)}" aria-label="${esc(cName(s))}" style="--cc:var(--c${c.c});left:${(col + (r % 2 ? .5 : 0)) * 13.333}%;top:${r * 23.077}%"><span class="rim"></span><span class="face">${esc(ini(cName(s)))}${cImg(s)}</span>${star > 1 ? `<span class="stars">${'★'.repeat(star)}</span>` : ''}${c.u ? '<span class="lock" aria-hidden="true">🔒</span>' : ''}<span class="uits">${its.map(x => item(x)).join('')}</span></button>`;
+  });
+  return `<div class="board" role="img" aria-label="Placement : ligne de front en haut">${h}</div>`;
+}
+
+function detailHTML(c){
+  const carries = c.board.filter(u => u[3].length).sort((a, b) => b[3].length - a[3].length);
+  const augs = c.aug.map(s => AU[s] || {s, n: pretty(s), d: '', t: 0});
+  const unl = [...new Set([...c.board, ...(c.early[1] || []), ...(c.mid[1] || [])].map(u => u[0]))].filter(s => CH[s]?.u);
+  return `<div class="det">
+    <p class="desc">${esc(tl(c.desc))}</p>
+    <div class="dgrid">
+      <div class="card"><h3>Placement final</h3><div class="traits tr-mini" style="margin:0 0 6px">${traitsOf(c.board).map(t => trChip(t)).join('')}</div>${boardHTML(c.board)}<p class="small mute" style="margin:8px 0 0;text-align:center">Ligne de front en haut. Survole une unité ou un objet pour le détail.</p></div>
+      <div class="card"><h3>Objets des carries</h3>${carries.map(u => { const alt = c.alt.find(a => a[0] === u[0]); return `<div class="carry">${por(u[0], 'lg', u[1])}<div><b>${esc(cName(u[0]))}</b><div class="cits" style="margin-top:6px">${u[3].map(s => item(s, 'lg')).join('')}${alt ? `<span class="alt"><span class="small mute">ou</span>${alt[1].map(s => item(s, 'md')).join('')}</span>` : ''}</div></div></div>`; }).join('')}
+        <h3 style="margin-top:16px">Priorité au carrousel</h3><div class="cits">${c.car.map(s => item(s, 'md')).join('<span class="mute">›</span>')}</div></div>
+    </div>
+    <div class="card"><h3>Montée de niveaux</h3><div class="lv">${(c.lev || []).map(l => `<div class="lvn"><b>${l[0]}</b><span class="st">${esc(l[1])}</span><span class="g">${esc(l[2])} PO</span>${l[3] ? `<span class="n">${esc(tl(l[3]))}</span>` : ''}</div>`).join('')}</div></div>
+    <div class="cols2">
+      <div class="card"><h3>Quand la jouer</h3><ul class="adv">${lines(c.when).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+      <div class="card"><h3>Conseils</h3><ul class="adv">${lines(c.tips).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="cols2">
+      <div class="card"><h3>Début de partie</h3><div class="mini">${(c.early[1] || []).map(u => por(u[0], 'sm')).join('')}</div><ul class="adv">${lines(c.early[0]).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+      <div class="card"><h3>Milieu de partie</h3><div class="mini">${(c.mid[1] || []).map(u => por(u[0], 'sm')).join('')}</div><ul class="adv">${lines(c.mid[0]).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="cols2">
+      <div class="card"><h3>Augments recommandés</h3>${augs.map((a, i) => `${i % 3 === 0 ? `<div class="augtier">Priorité ${i / 3 + 1}</div>` : ''}<div class="aug"><span class="aimg">${aImg(a)}</span><div><b>${esc(aName(a))}</b>${a.t ? `<span class="rar r${a.t}">${RAR[a.t]}</span>` : ''}<div class="small mute">${esc(aDesc(a))}</div></div></div>`).join('')}</div>
+      <div class="card"><h3>Champions à débloquer</h3>${unl.length ? unl.map(s => `<div class="carry">${por(s)}<div><b>${esc(cName(s))}</b><div class="small mute">${esc(tl(CH[s].u))}</div></div></div>`).join('') : '<p class="mute small" style="margin:0">Aucun champion à débloquer dans cette compo.</p>'}</div>
+    </div>
+  </div>`;
+}
+
+function renderList(){
+  const q = $('#q').value.trim().toLowerCase(), any = Object.keys(have).length > 0;
+  const ok = c => (!q || SEARCH[c.id].includes(q)) && (!F.t.size || F.t.has(c.tier)) && (!F.s.size || F.s.has(c.ps)) && (!F.d.size || F.d.has(c.diff));
+  let shown = 0;
+  $('#list').innerHTML = ['s','a','b','c'].map(t => {
+    let l = D.comps.filter(c => c.tier === t && ok(c));
+    if (any) l.sort((a, b) => score(b) - score(a));
+    shown += l.length;
+    return l.length ? `<section class="tiergroup"><div class="tg"><span class="tb ${t}">${t.toUpperCase()}</span>${l.length} compo${l.length > 1 ? 's' : ''}</div>${l.map((c, i) => rowHTML(c, i)).join('')}</section>` : '';
+  }).join('') || '<div class="card mute">Aucune compo ne correspond à ces filtres.</div>';
+  $('#count').textContent = `${shown} / ${D.comps.length} compos`;
+}
+$('#list').addEventListener('click', e => {
+  if (e.target.closest('[data-ch],[data-it],[data-tr]') && e.target.closest('.det')) return;
+  const b = e.target.closest('.rowbtn'); if (!b) return;
+  const id = b.closest('.row').dataset.id; open = open === id ? null : id; store.set('t19-open', open); renderList();
+  if (open) { const el = document.querySelector(`.row[data-id="${CSS.escape(open)}"]`); el?.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+});
+$('#list').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('rowbtn')) { e.preventDefault(); e.target.click(); } });
+$('#q').addEventListener('input', renderList);
+function renderComps(){ $('#compRow').innerHTML = BASE.map(s => `<button type="button" class="cmp${have[s] ? ' has' : ''}" data-c="${esc(s)}" data-it="${esc(s)}" aria-label="${esc(iName(s))} : ${have[s] || 0}">${iImg(s) || esc(ini(iName(s)))}${have[s] ? `<b>${have[s]}</b>` : ''}</button>`).join(''); }
+function bump(s, d){ have[s] = Math.max(0, Math.min(9, (have[s] || 0) + d)); if (!have[s]) delete have[s]; store.set('t19-have', have); renderComps(); renderList(); }
+$('#compRow').addEventListener('click', e => { const b = e.target.closest('.cmp'); if (b) bump(b.dataset.c, 1); });
+$('#compRow').addEventListener('contextmenu', e => { const b = e.target.closest('.cmp'); if (b) { e.preventDefault(); bump(b.dataset.c, -1); } });
+$('#compReset').addEventListener('click', () => { have = {}; store.set('t19-have', have); renderComps(); renderList(); });
+
+/* ---------- champions ---------- */
+const costs = [...new Set(D.champs.map(c => c.c))].sort((a, b) => a - b);
+let costF = 0;
+$('#costChips').innerHTML = [0, ...costs].map(c => `<button type="button" class="pill" data-cost="${c}" aria-pressed="${c === 0}">${c === 0 ? 'Tous' : c === 7 ? 'Spéciaux' : c + ' PO'}</button>`).join('');
+$('#costChips').addEventListener('click', e => { const b = e.target.closest('.pill'); if (!b) return; costF = +b.dataset.cost; document.querySelectorAll('#costChips .pill').forEach(x => x.setAttribute('aria-pressed', x === b)); renderChamps(); });
+function renderChamps(){
+  const q = $('#cq').value.trim().toLowerCase();
+  $('#champList').innerHTML = costs.filter(c => !costF || c === costF).map(cost => {
+    const l = D.champs.filter(c => c.c === cost && (!q || [cName(c.s), c.n, tl(c.d), ...c.t.map(tName)].join(' ').toLowerCase().includes(q))).sort((a, b) => cName(a.s).localeCompare(cName(b.s)));
+    if (!l.length) return '';
+    return `<div class="costh" style="--cc:var(--c${cost})"><i></i>${cost === 7 ? 'Spéciaux' : cost + ' PO'}<span class="small mute" style="font-family:Inter;font-weight:500">${l.length}</span></div><div class="grid">${l.map(c => { const k = imgSlug(c.s); return `
+      <div class="ch" style="--cc:var(--c${c.c})"><div class="chtop">${k ? `<img src="img/s/${k}.png" alt="" loading="lazy">` : ''}<span class="chname">${esc(cName(c.s))}${c.u ? ' 🔒' : ''}</span><span class="cost">${c.c === 7 ? '★' : c.c + ' PO'}</span></div>
+      <div class="chbody"><div class="tr-mini" style="margin:0">${c.t.map(t => `<span class="trc" data-tr="${esc(t)}" tabindex="0">${tImg(t)}${esc(tName(t))}</span>`).join('')}</div>
+      ${c.a ? `<b class="small">${esc(tl(c.a))}</b>` : ''}<p>${esc(para(c.d))}</p>${c.u ? `<div class="unl">🔒 ${esc(tl(c.u))}</div>` : ''}</div></div>`; }).join('')}</div>`;
+  }).join('') || '<p class="mute">Aucun champion trouvé.</p>';
+}
+$('#cq').addEventListener('input', renderChamps);
+
+/* ---------- traits ---------- */
+function renderTraits(){
+  const q = $('#tq').value.trim().toLowerCase();
+  const l = D.traits.filter(t => !q || [tName(t.s), t.n, tl(t.d)].join(' ').toLowerCase().includes(q)).sort((a, b) => (b.b.length > 1) - (a.b.length > 1) || tName(a.s).localeCompare(tName(b.s)));
+  $('#traitList').innerHTML = l.map(t => { const champs = D.champs.filter(c => c.t.includes(t.s)).sort((a, b) => a.c - b.c); return `
+    <div class="trcard"><div class="trh">${tImg(t.s)}<div><h2 style="font-size:20px">${esc(tName(t.s))}</h2><span class="small mute">${t.ty === 'class' ? 'Classe' : 'Origine'} · ${champs.length} champion${champs.length > 1 ? 's' : ''}</span></div></div>
+    <p class="small" style="margin:0 0 10px;color:#c9cfdc;white-space:pre-line">${esc(para(t.d))}</p><div class="mini">${champs.map(c => por(c.s, 'sm')).join('')}</div>
+    ${t.b.length ? `<ul class="bps">${t.b.map(b => `<li><b>${b[0]}</b><span>${esc(tl(b[1]))}</span></li>`).join('')}</ul>` : ''}</div>`; }).join('') || '<p class="mute">Aucun trait trouvé.</p>';
+}
+$('#tq').addEventListener('input', renderTraits);
+
+/* ---------- objets ---------- */
+const recipe = {};
+D.items.forEach(i => { if (i.f.length === 2) recipe[[...i.f].sort().join('|')] = i.s; });
+$('#craft').innerHTML = `<tr><th></th>${BASE.map(s => `<th>${item(s, 'lg')}</th>`).join('')}</tr>` + BASE.map(a => `<tr><th>${item(a, 'lg')}</th>${BASE.map(b => { const r = recipe[[a, b].sort().join('|')]; return `<td>${r ? `<button type="button" data-pick="${esc(r)}" aria-label="${esc(iName(r))}">${item(r, 'lg')}</button>` : ''}</td>`; }).join('')}</tr>`).join('');
+function showItem(s){
+  const it = IT[s]; if (!it) return;
+  const users = D.comps.filter(c => c.board.some(u => u[3].includes(s)));
+  $('#itinfo').innerHTML = `<div style="display:flex;gap:12px;align-items:center">${item(s, 'lg')}<div><h2 style="font-size:22px">${esc(iName(s))}</h2>${it.f.length ? `<div class="small mute">${it.f.map(iName).map(esc).join(' + ')}</div>` : ''}</div></div>
+    ${it.st ? `<p style="margin:12px 0 4px;font-weight:600">${esc(tl(it.st))}</p>` : ''}<p style="white-space:pre-line;color:#c9cfdc">${esc(para(it.d))}</p>
+    ${users.length ? `<h3 style="margin-top:14px">Sur les carries de ${users.length} compo${users.length > 1 ? 's' : ''}</h3><p class="small mute" style="margin:6px 0 0">${users.map(c => esc(c.n)).join(', ')}</p>` : ''}`;
+  document.querySelectorAll('#craft button').forEach(b => b.classList.toggle('sel', b.dataset.pick === s));
+}
+$('#craft').addEventListener('click', e => { const b = e.target.closest('button[data-pick]'); if (b) showItem(b.dataset.pick); });
+showItem(recipe[['bf-sword','sparring-gloves'].sort().join('|')] || Object.values(recipe)[0]);
+const inRecipe = new Set([...Object.values(recipe), ...BASE]);
+$('#specials').innerHTML = D.items.filter(i => !inRecipe.has(i.s) && !/emblem/.test(i.s)).map(i => `<div class="card" style="display:flex;gap:12px">${item(i.s, 'lg')}<div><b>${esc(iName(i.s))}</b><p class="small mute" style="margin:4px 0 0;white-space:pre-line">${esc(para(i.d))}</p></div></div>`).join('');
+
+/* ---------- augments ---------- */
+const usedBy = {};
+D.comps.forEach(c => c.aug.forEach(s => { const a = AU[s]; if (a) (usedBy[a.s] = usedBy[a.s] || []).push(c.n); }));
+const AF = {r: new Set(), g: new Set()};
+function augPills(el, opts, key){ $(el).innerHTML = opts.map(([v, l]) => `<button type="button" class="pill" data-v="${v}" aria-pressed="false">${l}</button>`).join(''); $(el).addEventListener('click', e => { const b = e.target.closest('.pill'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); AF[key][on ? 'add' : 'delete'](b.dataset.v); renderAugs(); }); }
+augPills('#aRar', [['1','Argent'],['2','Or'],['3','Prismatique']], 'r');
+augPills('#aGrade', [['S','Note S'],['A','Note A'],['B','Note B']], 'g');
+const GO = {S:0, A:1, B:2, C:3};
+function renderAugs(){
+  const q = $('#aq').value.trim().toLowerCase();
+  const l = D.augs.filter(a => (!q || [aName(a), a.n, aDesc(a)].join(' ').toLowerCase().includes(q)) && (!AF.r.size || AF.r.has(String(a.t))) && (!AF.g.size || AF.g.has(a.p))).sort((a, b) => (GO[a.p] ?? 9) - (GO[b.p] ?? 9) || a.t - b.t || aName(a).localeCompare(aName(b)));
+  $('#augList').innerHTML = `<p class="small mute">${l.length} augments</p>` + l.map(a => `<div class="augrow"><span class="grade g${esc(a.p)}">${esc(a.p || '–')}</span><span class="aimg">${aImg(a)}</span><div><b>${esc(aName(a))}</b>${a.t ? `<span class="rar r${a.t}">${RAR[a.t]}</span>` : ''}<div class="small" style="color:#c9cfdc;margin-top:3px">${esc(aDesc(a))}</div>${usedBy[a.s] ? `<div class="small mute" style="margin-top:4px">Recommandé pour : ${usedBy[a.s].map(esc).join(', ')}</div>` : ''}</div></div>`).join('');
+}
+$('#aq').addEventListener('input', renderAugs);
+
+/* ---------- suivi ---------- */
+let games = store.get('t19-games', []);
+$('#gComp').innerHTML = '<option value="">Autre / flex</option>' + ['s','a','b','c'].map(t => `<optgroup label="Tier ${t.toUpperCase()}">${D.comps.filter(c => c.tier === t).map(c => `<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('')}</optgroup>`).join('');
+$('#gComp').value = store.get('t19-last', '');
+$('#places').innerHTML = [1,2,3,4,5,6,7,8].map(p => `<button type="button" class="p${p}" data-p="${p}" aria-label="${p}e place">${p}</button>`).join('');
+const compN = id => D.comps.find(c => c.id === id)?.n || 'Autre / flex';
+function renderStats(){
+  const n = games.length, avg = n ? games.reduce((s, g) => s + g.p, 0) / n : 0, pct = x => n ? Math.round(x / n * 100) + ' %' : '–';
+  $('#stats').innerHTML = [['Parties', n], ['Place moy.', n ? avg.toFixed(2) : '–'], ['Top 4', pct(games.filter(g => g.p <= 4).length)], ['Top 1', pct(games.filter(g => g.p === 1).length)]].map(s => `<div class="stat"><span class="small mute">${s[0]}</span><b>${s[1]}</b></div>`).join('');
+  $('#strip').innerHTML = games.slice(-30).map(g => `<i class="${g.p === 1 ? 'w' : g.p <= 4 ? 't4' : ''}" style="height:${(9 - g.p) / 8 * 100}%" title="${esc(compN(g.c))} : ${g.p}e"></i>`).join('') || '<span class="small mute" style="margin:auto">Aucune partie pour l\'instant.</span>';
+  const by = {}; games.forEach(g => (by[g.c || ''] = by[g.c || ''] || []).push(g.p));
+  const rows = Object.entries(by).map(([k, ps]) => ({k, n: ps.length, avg: ps.reduce((a, b) => a + b, 0) / ps.length, t4: ps.filter(p => p <= 4).length / ps.length})).sort((a, b) => a.avg - b.avg);
+  $('#perComp').innerHTML = rows.length ? `<thead><tr><th>Compo</th><th class="num">Parties</th><th class="num">Place moy.</th><th class="num">Top 4</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(compN(r.k))}</td><td class="num">${r.n}</td><td class="num">${r.avg.toFixed(2)}</td><td class="num">${Math.round(r.t4 * 100)} %</td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="mute">Tes compos les plus rentables apparaîtront ici.</td></tr></tbody>';
+}
+$('#places').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = $('#gComp').value; games.push({t: Date.now(), c, p: +b.dataset.p}); store.set('t19-games', games); store.set('t19-last', c); $('#gMsg').textContent = `Enregistré : ${b.dataset.p}e avec ${compN(c)}.`; renderStats(); });
+$('#undo').addEventListener('click', () => { if (!games.length) return; games.pop(); store.set('t19-games', games); $('#gMsg').textContent = 'Dernière partie retirée.'; renderStats(); });
+let arm = false;
+$('#wipe').addEventListener('click', e => { const b = e.currentTarget; if (!arm) { arm = true; b.textContent = 'Confirmer ?'; b.classList.add('warn'); setTimeout(() => { arm = false; b.textContent = 'Tout effacer'; b.classList.remove('warn'); }, 4000); return; } games = []; store.set('t19-games', games); arm = false; b.textContent = 'Tout effacer'; b.classList.remove('warn'); $('#gMsg').textContent = 'Historique effacé.'; renderStats(); });
+const med = (style, lvl) => { const st = D.comps.filter(c => c.ps === style).map(c => (c.lev || []).find(l => l[0] === lvl)?.[1]).filter(Boolean).sort((a, b) => a.localeCompare(b, undefined, {numeric: true})); return st.length ? st[Math.floor(st.length / 2)] : '?'; };
+const TIPS = [
+  ['Maîtrise 2 ou 3 compos', 'Choisis une compo reroll et une Fast 8 dans les tiers S et A. Tu pivotes selon tes composants et tes premières unités.'],
+  ['L\'économie d\'abord', 'Chaque tranche de 10 PO rapporte 1 PO d\'intérêt, jusqu\'à 5 PO à 50. Reste au-dessus de 50 dès que ton plateau tient, et ne dépense le surplus qu\'avec un plan.'],
+  ['La courbe Fast 8 type', `D'après les compos Fast 8 du site : ${[4,5,6,7,8].map(l => `niv. ${l} en ${med('fast-8', l)}`).join(', ')}.`],
+  ['Reroll : roll le surplus', 'Monte au niveau indiqué, puis roll seulement l\'or au-dessus de 50. Une fois tes carries 3 étoiles, monte pour les unités chères.'],
+  ['Série ou rien', 'Les séries de victoires ou de défaites rapportent de l\'or bonus. Le pire, c\'est d\'alterner : décide tôt si tu joues fort ou si tu sacrifies des PV.'],
+  ['Pense aux déblocages', 'Beaucoup de champions se débloquent par une condition (cadenas dans l\'onglet Champions). Garde-la en tête dès le début, elle oriente la partie.'],
+  ['Les composants décident', 'Utilise « Mes composants » : une compo A bien itemisée bat une compo S mal itemisée.'],
+  ['Scout et placement', 'Regarde les plateaux adverses avant les gros combats. Éloigne ton carry des assassins et protège-le derrière tes tanks.']
+];
+$('#tips').innerHTML = TIPS.map(t => `<div class="card"><h3>${esc(t[0])}</h3><p class="mute" style="margin:0">${esc(t[1])}</p></div>`).join('');
+
+/* ---------- profil Riot ---------- */
+const TIERS = ['IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND','MASTER','GRANDMASTER','CHALLENGER'];
+const TFR = {IRON:'Fer',BRONZE:'Bronze',SILVER:'Argent',GOLD:'Or',PLATINUM:'Platine',EMERALD:'Émeraude',DIAMOND:'Diamant',MASTER:'Maître',GRANDMASTER:'Grand maître',CHALLENGER:'Challenger'};
+const TCOL = {IRON:'#9a8f88',BRONZE:'#c08457',SILVER:'#b9c3cf',GOLD:'#f0c75e',PLATINUM:'#4fd1c5',EMERALD:'#3ddc84',DIAMOND:'#7aa7ff',MASTER:'#c36bff',GRANDMASTER:'#ff5a6a',CHALLENGER:'#ffd76a'};
+const DIVS = {IV:0, III:1, II:2, I:3};
+const absLP = s => { const i = TIERS.indexOf(s.tier); return i >= 7 ? 2800 + s.lp : i * 400 + (DIVS[s.div] ?? 0) * 100 + s.lp; };
+const rankTxt = s => s ? `${TFR[s.tier] || s.tier}${TIERS.indexOf(s.tier) < 7 ? ' ' + s.div : ''}` : 'Non classé';
+const IDS = DD.ids || {};
+const idSlug = (id, k) => { const v = IDS[id]; return v && v.startsWith(k + ':') ? v.slice(2) : null; };
+const stageNum = r => r <= 4 ? 1 : 2 + Math.floor((r - 5) / 7);
+const stageOf = r => r <= 4 ? `1-${r}` : `${stageNum(r)}-${((r - 5) % 7) + 1}`;
+const PCOL = p => p === 1 ? 'var(--b)' : p <= 4 ? 'var(--acc)' : p <= 6 ? 'var(--a)' : 'var(--s)';
+const QN = {1100: 'Classée', 1090: 'Normale', 1160: 'Double Up', 1130: 'Hyper Roll'};
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
+const pc = x => Math.round(x * 100) + ' %';
+const trLabel = id => { const s = idSlug(id, 't'); return s ? tName(s) : pretty(String(id).replace(/^DA_|^TFT\d*_|19$/g, '').replace(/_?UniqueTrait/, '')); };
+const compCache = new WeakMap();
+function gameComp(g){
+  if (compCache.has(g)) return compCache.get(g);
+  const mine = new Set((g.u || []).map(u => idSlug(u[0], 'c')).filter(Boolean));
+  let best = null, bs = 0;
+  D.comps.forEach(c => { let n = 0; new Set(c.board.map(u => u[0])).forEach(x => mine.has(x) && n++); if (n > bs) { bs = n; best = c; } });
+  const r = bs >= 4 ? best : null; compCache.set(g, r); return r;
+}
+const mainTrait = g => ((g.tr || []).slice().sort((a, b) => b[3] - a[3] || b[1] - a[1])[0] || [])[0];
+const gameLabel = g => { const c = gameComp(g); return c ? c.n : 'Hors méta' + (mainTrait(g) ? ' · ' + trLabel(mainTrait(g)) : ''); };
+
+function lpPerGame(ME, ranked){
+  const out = {}, snaps = (ME.lp || []).map(s => ({...s, ms: new Date(s.t).getTime()})).sort((a, b) => a.ms - b.ms);
+  for (let k = 1; k < snaps.length; k++) {
+    const between = ranked.filter(g => g.t > snaps[k - 1].ms && g.t <= snaps[k].ms);
+    if (between.length === 1) out[between[0].id] = absLP(snaps[k]) - absLP(snaps[k - 1]);
+  }
+  return out;
+}
+
+/* Analyse : chaque conseil = constat chiffré + causes + actions concrètes */
+const nb = (k, n) => `${k} partie${k > 1 ? 's' : ''} sur ${n}`;
+const unitIn = (g, s) => (g.u || []).find(u => idSlug(u[0], 'c') === s);
+const targetLvl = c => c.ps === 'fast-9' ? 9 : 8;
+const lvStage = (c, lvl) => (c.lev || []).find(l => +l[0] === lvl)?.[1];
+const isReroll = c => /slow-roll/.test(c.ps);
+const de = s => (/^[aeiouyhâéèêîôAEIOUYHÉ]/.test(s) ? 'd\'' : 'de ') + s;
+function compIntro(c){
+  const carry = carryOf(c), tr = traitsOf(c.board).filter(t => t.lvl).slice(0, 2).map(t => tName(t.s));
+  return `Compo tier ${c.tier.toUpperCase()} (${STYLE[c.ps] || c.ps}) jouée autour ${de(cName(carry))}${tr.length ? `, avec les traits ${tr.join(' et ')}` : ''}.`;
+}
+/* compare tes parties avec le guide d'une compo */
+function compDiag(c, games){
+  const n = games.length, carry = carryOf(c), rec = (c.board.find(u => u[0] === carry) || [])[3] || [];
+  const want = isReroll(c) ? 3 : (CH[carry]?.c || 1) >= 5 ? 1 : 2, tl8 = targetLvl(c), out = {bad: [], good: [], todo: []};
+  const withC = games.map(g => unitIn(g, carry)).filter(Boolean);
+  const miss = n - withC.length;
+  if (miss) out.bad.push(`${cName(carry)}, le carry de la compo, n'était pas sur ton plateau final dans ${nb(miss, n)}.`);
+  if (withC.length) {
+    const lowStar = withC.filter(u => u[1] < want).length;
+    if (want > 1 && lowStar) out.bad.push(`${cName(carry)} est resté ${want === 3 ? 'en dessous de 3★' : 'à 1★'} dans ${nb(lowStar, withC.length)} : ${want === 3 ? 'en reroll, c\'est le 3★ qui fait gagner' : 'un carry 1★ ne tient pas en fin de partie'}.`);
+    else if (want > 1) out.good.push(`${cName(carry)} ${want === 3 ? '3★' : 'au moins 2★'} à chaque fois.`);
+    const recIt = mean(withC.map(u => (u[2] || []).filter(i => rec.includes(idSlug(i, 'i'))).length));
+    const full = mean(withC.map(u => (u[2] || []).filter(i => !/Component/.test(i)).length));
+    if (rec.length && recIt < 1.5) out.bad.push(`Il ne portait en moyenne que ${recIt.toFixed(1)} des ${rec.length} objets conseillés (${rec.map(iName).join(', ')}).`);
+    else if (rec.length) out.good.push(`${recIt.toFixed(1)} objets conseillés sur ${rec.length} en moyenne sur ${cName(carry)}.`);
+    if (full < 2.5 && recIt >= 1.5) out.bad.push(`Il n'avait que ${full.toFixed(1)} objets terminés en moyenne : il lui en faut 3.`);
+  }
+  const fin = new Set(c.board.map(u => u[0])), have = mean(games.map(g => new Set((g.u || []).map(u => idSlug(u[0], 'c')).filter(s => fin.has(s))).size));
+  if (have < fin.size - 2) out.bad.push(`Ton plateau final n'avait en moyenne que ${have.toFixed(1)} des ${fin.size} unités de la compo : tu ne l'as pas terminée.`);
+  const late = games.filter(g => stageNum(g.round) >= 5);
+  if (late.length) { const lv = mean(late.map(g => g.lvl)); if (lv < tl8 - .4) out.bad.push(`Niveau moyen ${lv.toFixed(1)} en fin de partie alors que la compo se joue niveau ${tl8}.`); }
+  const early = games.filter(g => g.place >= 5 && stageNum(g.round) <= 4).length;
+  if (early) out.bad.push(`Éliminé avant l'étape 5 dans ${nb(early, n)} : la compo n'a pas eu le temps de se monter.`);
+  const lv = (c.lev || []).filter(l => +l[0] >= 6).map(l => `niv. ${l[0]} en ${l[1]}`).join(', ');
+  if (isReroll(c)) out.todo.push(`Reroll : ${lv || 'suis la montée de niveaux du guide'}. Roll l'or au-dessus de 50 PO jusqu'à ${cName(carry)} 3★, puis monte.`);
+  else out.todo.push(`Fast ${tl8} : ${lv || 'suis la montée de niveaux du guide'}. Garde l'or pour monter, ne roll qu'une fois au niveau ${tl8}.`);
+  if (rec.length) out.todo.push(`Objets ${de(cName(carry))} : ${rec.map(iName).join(' + ')}. Si tes composants ne collent pas, prends une autre compo.`);
+  const when = lines(c.when)[0];
+  if (when) out.todo.push(`À lancer quand : ${when}`);
+  return out;
+}
+function insights(G){
+  const n = G.length, out = [];
+  if (n < 5) return [{s: 'warn', t: 'Pas encore assez de parties', f: `${n} partie${n > 1 ? 's' : ''} analysée${n > 1 ? 's' : ''}. L'analyse devient fiable à partir d'une dizaine de parties classées.`}];
+  const avg = mean(G.map(g => g.place)), t4 = G.filter(g => g.place <= 4).length / n, w = G.filter(g => g.place === 1).length / n;
+  /* places */
+  if (t4 < .5) out.push({s: 'bad', t: 'Trop de parties finies dans le bot 4', f: `Top 4 dans ${pc(t4)} de tes parties, place moyenne ${avg.toFixed(2)}. En classé, une 5e place fait perdre des LP : il faut environ 55 % de top 4 pour monter.`, todo: ['Joue la sécurité : une compo tier S ou A que tu connais, plutôt qu\'un pari risqué.', 'Stabilise ton plateau avant de passer sous 40 PV (roll à 4-1 si tu perds en série).', 'Une 4e place vaut mieux qu\'une 1re une fois sur trois.']});
+  else if (t4 < .55) out.push({s: 'warn', t: 'Top 4 juste à la limite', f: `${pc(t4)} de top 4 (place moyenne ${avg.toFixed(2)}) : tu gagnes à peu près autant de LP que tu en perds. Il faut environ 55 % de top 4 pour monter régulièrement.`, todo: ['Transforme tes 5e places en 4e : roll pour stabiliser dès que tu passes sous 40 PV.', 'Évite les compos risquées quand ta partie démarre mal.']});
+  else out.push({s: 'ok', t: 'Tu tiens le top 4', f: `${pc(t4)} de top 4 (place moyenne ${avg.toFixed(2)}) : au-dessus des ~55 % nécessaires pour gagner des LP régulièrement.`});
+  if (t4 >= .5 && w < .17) out.push({s: 'warn', t: 'Tu convertis peu de top 4 en victoires', f: `Seulement ${pc(w)} de top 1 (${G.filter(g => g.place === 1).length} sur ${n}) alors que tu es souvent dans le top 4. Les 1re et 2e places rapportent le plus de LP.`, todo: ['En fin de partie (étape 5+), dépense tout ton or : passe tes unités à 4-5 PO en 2★.', 'Monte niveau 9 si ton plateau est déjà stable à 8.', 'Regarde le plateau du dernier adversaire et déplace ton carry loin de ses assassins.']});
+  /* morts précoces */
+  const bot = G.filter(g => g.place >= 5), early = bot.filter(g => stageNum(g.round) <= 4);
+  if (early.length / n >= .2) out.push({s: 'bad', t: 'Tu meurs trop tôt', f: `${nb(early.length, n)} se terminent avant l'étape 5 (${early.map(g => stageOf(g.round)).slice(0, 5).join(', ')}…). Ton début de partie est trop faible pour que ta compo arrive.`, todo: ['Niveau 4 en 2-1 et niveau 5 en 2-5 : place tes meilleures unités, même hors compo.', 'Construis un objet tôt (le plus utile sur ton plateau du moment), ne garde pas tous les composants.', 'Sous 50 PV en étape 3, roll pour te stabiliser au lieu d\'économiser.']});
+  /* or non dépensé */
+  if (bot.length >= 3) { const gl = mean(bot.map(g => g.gold || 0)), rich = bot.filter(g => (g.gold || 0) >= 20).length; if (gl >= 15) out.push({s: 'warn', t: 'Tu meurs avec de l\'or non dépensé', f: `Quand tu finis 5e à 8e, il te reste en moyenne ${Math.round(gl)} PO (20 PO ou plus dans ${nb(rich, bot.length)}). Cet or ne sert plus à rien une fois éliminé : c'étaient ${Math.floor(gl / 2)} relances de boutique perdues.`, todo: ['Sous 30 PV, dépense tout : relances ou niveau, ce qui renforce le plus ton plateau.', 'Avant un combat qui peut t\'éliminer, garde 0 PO.']}); }
+  /* niveau */
+  const late = G.filter(g => stageNum(g.round) >= 5);
+  if (late.length >= 3) { const lv = mean(late.map(g => g.lvl)); if (lv < 8) out.push({s: 'warn', t: 'Niveau trop bas en fin de partie', f: `Niveau moyen ${lv.toFixed(1)} dans les ${late.length} parties qui atteignent l'étape 5. À ce stade, les autres joueurs sont niveau 8 avec des unités à 4-5 PO.`, todo: [`Fast 8 type : ${[6, 7, 8].map(l => `niv. ${l} en ${med('fast-8', l)}`).join(', ')}.`, 'Achète l\'XP avec l\'or au-dessus de 50 PO plutôt que de le garder.']}); }
+  /* compos */
+  const groups = {};
+  G.forEach(g => { const c = gameComp(g), k = c ? c.id : '~' + gameLabel(g); (groups[k] = groups[k] || {c, k: c ? c.n : gameLabel(g), g: []}).g.push(g); });
+  const gl = Object.values(groups).map(x => ({...x, n: x.g.length, avg: mean(x.g.map(g => g.place)), t4: x.g.filter(g => g.place <= 4).length / x.g.length}));
+  const solid = gl.filter(x => x.c && x.n >= 2).sort((a, b) => a.avg - b.avg);
+  if (solid.length) { const b = solid[0]; if (b.avg < avg) { const d = compDiag(b.c, b.g); out.push({s: 'ok', t: `Ta meilleure compo : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de top 4 sur ${b.n} parties.`, comp: b.c, why: d.good, whyT: 'Ce qui marche', todo: ['Joue-la dès que tes composants s\'y prêtent : c\'est ta valeur sûre pour monter.']}); } }
+  if (solid.length > 1) { const b = solid[solid.length - 1]; if (b.avg >= 4.8 && b.avg > avg + .4) { const d = compDiag(b.c, b.g); out.push({s: 'bad', t: `Compo qui te fait perdre des LP : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de top 4 sur ${b.n} parties.`, comp: b.c, why: d.bad.length ? d.bad : ['Rien d\'anormal sur tes plateaux : elle était sans doute contestée par d\'autres joueurs, ou lancée sans les bons composants.'], whyT: 'Ce qui coince', todo: d.todo}); } }
+  const top = gl.slice().sort((a, b) => b.n - a.n)[0];
+  if (top && top.c && top.n / n >= .4 && top.avg > avg + .3) out.push({s: 'warn', t: `Tu forces trop « ${top.k} »`, f: `${nb(top.n, n)} avec cette compo, pour une place moyenne de ${top.avg.toFixed(2)}, moins bien que ta moyenne. Quand plusieurs joueurs la jouent, les unités manquent pour tout le monde.`, comp: top.c, todo: ['Apprends une deuxième compo d\'un autre style (reroll si celle-ci est Fast 8, et inversement).', 'Choisis selon tes composants (onglet Compos, « Mes composants ») et les unités proposées en 2-1.']});
+  const meta = G.filter(g => gameComp(g)), off = G.filter(g => !gameComp(g));
+  if (off.length / n >= .4 && off.length >= 3) out.push({s: off.length >= 3 && meta.length >= 3 && mean(off.map(g => g.place)) > mean(meta.map(g => g.place)) ? 'bad' : 'warn', t: 'Trop de parties hors méta', f: `${nb(off.length, n)} ne ressemblent à aucune compo de la tier list (moins de 4 unités en commun)` + (meta.length >= 3 ? `. Place moyenne ${mean(off.map(g => g.place)).toFixed(2)} hors méta contre ${mean(meta.map(g => g.place)).toFixed(2)} avec une compo méta.` : '.'), todo: ['Vise une compo précise dès l\'étape 3 et suis son plateau final.', 'Les compos S et A sont testées sur des milliers de parties : c\'est le moyen le plus fiable de grimper.']});
+  /* tilt */
+  const chrono = G.slice().sort((a, b) => a.t - b.t), after = [];
+  for (let i = 2; i < chrono.length; i++) if (chrono[i - 1].place >= 5 && chrono[i - 2].place >= 5 && chrono[i].t - chrono[i - 1].t < 3 * 3600e3) after.push(chrono[i].place);
+  if (after.length >= 3 && mean(after) > avg + .5) out.push({s: 'warn', t: 'Attention au tilt', f: `Après deux bot 4 d'affilée, ta partie suivante finit en moyenne ${mean(after).toFixed(2)}e (contre ${avg.toFixed(2)} d'habitude), sur ${after.length} cas.`, todo: ['Fais une pause de 15 min après deux mauvaises parties.']});
+  return out.sort((a, b) => ({bad: 0, warn: 1, ok: 2}[a.s] - {bad: 0, warn: 1, ok: 2}[b.s]));
+}
+const SEVT = {bad: 'Lacune', warn: 'À améliorer', ok: 'Point fort'};
+const insHTML = i => `<div class="ins"><span class="sev ${i.s}"></span><div>
+  <div class="ihd"><span class="itag ${i.s}">${SEVT[i.s]}</span><b>${esc(i.t)}</b></div>
+  <p>${esc(i.f)}</p>
+  ${i.comp ? `<div class="icomp">${i.comp.board.slice().sort((a, b) => (CH[b[0]]?.c || 0) - (CH[a[0]]?.c || 0)).slice(0, 6).map(u => por(u[0], u[0] === carryOf(i.comp) ? 'cy' : '', u[1])).join('')}<button type="button" class="golink" data-open="${esc(i.comp.id)}">Voir le guide ›</button></div>` : ''}
+  ${i.why && i.why.length ? `<div class="isub">${esc(i.whyT)}</div><ul class="ilist">${i.why.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  ${i.todo && i.todo.length ? `<div class="isub">À faire</div><ul class="ilist todo">${i.todo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+</div></div>`;
+
+function drawLP(ME){
+  const s = $('#lpfig svg'); if (!s) return;
+  const pts = (ME.lp || []).map(p => ({x: new Date(p.t).getTime(), y: absLP(p), p}));
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, L = 54, R = 14, T = 14, B = 26;
+    if (pts.length < 2) { s.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">La courbe se remplit à chaque mise à jour (un point par jour).</text>`; return; }
+    const x0 = pts[0].x, x1 = pts[pts.length - 1].x, ys = pts.map(p => p.y), y0 = Math.min(...ys) - 30, y1 = Math.max(...ys) + 30;
+    const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R), Y = y => T + (1 - (y - y0) / (y1 - y0 || 1)) * (H - T - B);
+    let grid = '';
+    for (let v = Math.ceil(y0 / 100) * 100; v <= y1; v += 100) { const t = TIERS[Math.min(7, Math.floor(v / 400))]; const lab = v >= 2800 ? TFR.MASTER : `${TFR[t]} ${['IV','III','II','I'][Math.floor((v % 400) / 100)]}`; grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262c3b"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${esc(W < 520 ? lab.split(' ')[0] : lab)}</text>`; }
+    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join('');
+    const last = pts[pts.length - 1];
+    s.innerHTML = `${grid}<path d="${d} L${X(last.x)},${H - B} L${X(x0)},${H - B}Z" fill="rgba(34,211,238,.08)"/><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>${pts.map(p => `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3" fill="var(--acc)"/>`).join('')}<text x="${L}" y="${H - 6}">${new Date(x0).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${new Date(x1).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</text>`;
+  };
+  new ResizeObserver(draw).observe(s);
+}
+
+let curPlayer = store.get('t19-player', 0);
+function renderProfile(){
+  const ROOT = window.ME, el = $('#profile');
+  const PL = ROOT && ROOT.players ? ROOT.players : ROOT && ROOT.games ? [ROOT] : null;
+  if (PL && PL.length) {
+    if (curPlayer >= PL.length) curPlayer = 0;
+    const p = PL[curPlayer];
+    const ME = p.error ? {error: 'api', detail: p.error, riotId: p.riotId} : {...p, updated: ROOT.updated};
+    renderPlayer(ME, el, PL, ROOT.keyError);
+  } else renderPlayer(ROOT, el, null, null);
+}
+function playerBar(PL, keyError){
+  if (!PL) return '';
+  const tabs = PL.length > 1 ? `<div class="pills" id="plTabs" style="margin-bottom:12px">${PL.map((p, i) => `<button type="button" class="pill" data-i="${i}" aria-pressed="${i === curPlayer}">${esc(p.riotId)}${p.rank ? ` · ${esc(rankTxt(p.rank))}` : ''}</button>`).join('')}</div>` : '';
+  const warn = keyError ? `<div class="unl" style="margin-bottom:12px">La clé API Riot a expiré : ces profils datent de la dernière mise à jour réussie. Demande à Claude une « nouvelle clé ».</div>` : '';
+  const group = PL.length > 1 ? `<div class="card" style="margin-bottom:16px"><h3>Le groupe</h3><div class="scroll"><table class="tbl"><thead><tr><th>Joueur</th><th>Rang officiel</th><th class="num">LP</th><th class="num">Parties classées (saison)</th></tr></thead><tbody>${PL.map(p => `<tr><td>${esc(p.riotId)}</td><td style="color:${p.rank ? TCOL[p.rank.tier] : 'var(--mute)'}">${esc(p.error ? 'Erreur' : rankTxt(p.rank))}</td><td class="num">${p.rank ? p.rank.lp : '–'}</td><td class="num">${p.rank ? p.rank.w + p.rank.l : '–'}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+  return warn + tabs + group;
+}
+$('#profile').addEventListener('click', e => { const go = e.target.closest('[data-open]'); if (go) { open = go.dataset.open; store.set('t19-open', open); renderList(); location.hash = 'compos'; setTimeout(() => document.querySelector(`.row[data-id="${CSS.escape(open)}"]`)?.scrollIntoView({block: 'start'}), 60); return; } const b = e.target.closest('#plTabs .pill'); if (!b) return; curPlayer = +b.dataset.i; store.set('t19-player', curPlayer); renderProfile(); });
+function renderPlayer(ME, el, PL, keyError){
+  const bar = playerBar(PL, keyError);
+  const setup = `<div class="card setup"><h3>Brancher ton compte Riot</h3><p class="mute" style="margin:0">Le site lit tes parties via l'API officielle de Riot. Une fois branché, tout se met à jour automatiquement chaque jour : rang, LP, parties, compos jouées et analyse de tes lacunes.</p><ol>
+    <li>Donne ton Riot ID (ex. <code>Pseudo#EUW</code>) et ta région à Claude, qui crée <code>riot/config.json</code>.</li>
+    <li>Connecte-toi sur <a href="https://developer.riotgames.com">developer.riotgames.com</a> avec ton compte Riot et copie ta clé API (elle commence par <code>RGAPI-</code>).</li>
+    <li>Colle-la seule dans le fichier <code>riot/key.txt</code> du dossier du site. Elle reste sur ton PC et n'est jamais publiée.</li></ol>
+    <p class="small mute" style="margin:8px 0 0">La clé de développement expire toutes les 24 h. Pour ne plus y toucher, demande une « Personal API Key » sur le même site (validation par Riot, quelques jours).</p></div>`;
+  if (!ME || ME.error === 'config' || ME.error === 'key') { el.innerHTML = setup; return; }
+  if (ME.error) { el.innerHTML = bar + `<div class="card"><h3>Impossible de lire le profil${ME.riotId ? ' ' + esc(ME.riotId) : ''}</h3><p class="mute">${ME.error === 'expired' ? 'Ta clé API Riot a expiré ou est invalide. Récupère une nouvelle clé sur developer.riotgames.com et remplace le contenu de riot/key.txt.' : esc(ME.detail || 'Erreur de l\'API Riot.')}</p></div>` + (PL ? '' : setup); return; }
+  const cur = Math.max(0, ...(ME.games || []).map(g => g.set || 0));
+  const all = (ME.games || []).filter(g => g.set === cur), ranked = all.filter(g => g.q === 1100), G = ranked.length >= 5 ? ranked : all;
+  all.forEach(g => g.aug = (g.aug || []).filter(Boolean));
+  const lpg = lpPerGame(ME, ranked), r = ME.rank;
+  const avg = mean(G.map(g => g.place)), dist = [1,2,3,4,5,6,7,8].map(p => G.filter(g => g.place === p).length), mx = Math.max(1, ...dist);
+  const known = Object.values(lpg), upd = ME.updated ? new Date(ME.updated) : null;
+  const groups = {};
+  G.forEach(g => { const k = gameLabel(g); (groups[k] = groups[k] || []).push(g.place); });
+  const comps = Object.entries(groups).map(([k, ps]) => ({k, n: ps.length, avg: mean(ps), t4: ps.filter(p => p <= 4).length / ps.length})).sort((a, b) => b.n - a.n || a.avg - b.avg).slice(0, 10);
+  const augs = {};
+  G.forEach(g => (g.aug || []).forEach(a => (augs[a] = augs[a] || []).push(g.place)));
+  const augRows = Object.entries(augs).filter(([, ps]) => ps.length >= 2).map(([a, ps]) => { const s = idSlug(a, 'a'), o = s ? (AU[s] || {s, n: pretty(s)}) : {s: a, n: pretty(String(a).replace(/^DA_|^TFT\d*_|Augment_?/g, ''))}; return {o, n: ps.length, avg: mean(ps)}; }).sort((a, b) => a.avg - b.avg).slice(0, 8);
+  el.innerHTML = bar + `
+    <div class="phead">
+      <div class="rankcard" style="--rc:${r ? TCOL[r.tier] : 'var(--mute)'}"><span class="small mute">${esc(ME.riotId)} · ${esc((ME.platform || '').toUpperCase())}</span>
+        <div class="rk">${esc(rankTxt(r))}${r ? `<small>${r.lp} LP</small>` : ''}</div>
+        ${r ? `<span class="small mute">${r.w + r.l} parties classées cette saison selon Riot</span>` : '<span class="small mute">Pas encore de rang cette saison.</span>'}
+        ${known.length ? `<span class="small">LP par partie (estimé) : <b style="color:${mean(known) >= 0 ? 'var(--c)' : 'var(--s)'}">${mean(known) >= 0 ? '+' : ''}${Math.round(mean(known))}</b> en moyenne sur ${known.length} partie${known.length > 1 ? 's' : ''}</span>` : ''}
+        <span class="small mute">Mis à jour ${upd ? upd.toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}) : '?'}</span></div>
+      <div class="card"><h3>Évolution des LP</h3><div class="fig" id="lpfig"><svg role="img" aria-label="Courbe de tes LP"></svg></div></div>
+    </div>
+    <div class="stats">${[['Parties analysées', G.length + (G === ranked ? ' classées' : '')], ['Place moy.', G.length ? avg.toFixed(2) : '–'], ['Top 4', G.length ? pc(G.filter(g => g.place <= 4).length / G.length) : '–'], ['Top 1', G.length ? pc(dist[0] / G.length) : '–'], ['Niveau moyen', G.length ? mean(G.map(g => g.lvl)).toFixed(1) : '–']].map(s => `<div class="stat"><span class="small mute">${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
+    <div class="cols2">
+      <div class="card"><h3>Tes lacunes et tes points forts</h3>${insights(G).map(insHTML).join('')}<p class="small mute" style="margin:10px 0 0">Analyse automatique de tes ${G.length} dernières parties${G === ranked ? ' classées' : ''} du set actuel : tes plateaux finaux sont comparés aux guides des compos. Le rouge est à corriger en priorité.</p></div>
+      <div class="card"><h3>Répartition des places</h3><div class="dist">${dist.map((v, i) => `<div class="${i === 0 ? 'w' : i < 4 ? 't4' : ''}"><span>${v}</span><i style="height:${v / mx * 100}%"></i><b>${i + 1}</b></div>`).join('')}</div>
+        <h3 style="margin-top:18px">Tes compos</h3><div class="scroll"><table class="tbl"><thead><tr><th>Compo</th><th class="num">Parties</th><th class="num">Place moy.</th><th class="num">Top 4</th></tr></thead><tbody>${comps.map(c => `<tr><td>${esc(c.k)}</td><td class="num">${c.n}</td><td class="num">${c.avg.toFixed(2)}</td><td class="num">${pc(c.t4)}</td></tr>`).join('')}</tbody></table></div></div>
+    </div>
+    ${augRows.length ? `<div class="card" style="margin-top:16px"><h3>Tes augments (2 parties ou plus)</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))">${augRows.map(a => `<div class="aug" style="border:0"><span class="aimg">${aImg(a.o)}</span><div><b>${esc(aName(a.o))}</b><div class="small mute">${a.n} parties · place moy. ${a.avg.toFixed(2)}</div></div></div>`).join('')}</div></div>` : ''}
+    <h2 style="margin:24px 0 10px">Dernières parties</h2>
+    ${all.slice(0, 20).map(g => { const units = (g.u || []).map(u => ({s: idSlug(u[0], 'c') || u[0], st: u[1], it: (u[2] || []).map(i => idSlug(i, 'i') || i)})).sort((a, b) => (CH[b.s]?.c || 0) - (CH[a.s]?.c || 0)); const d = lpg[g.id];
+      return `<div class="game" style="--pc:${PCOL(g.place)}"><div class="gp">${g.place}<small>${g.place === 1 ? 'TOP 1' : g.place <= 4 ? 'TOP 4' : 'BOT 4'}</small></div><div>
+        <div class="gmeta"><b>${esc(gameLabel(g))}</b><span>${esc(QN[g.q] || 'Autre mode')}</span><span>${new Date(g.t).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><span>Niv. ${g.lvl}</span><span>Fin en ${stageOf(g.round)}</span><span>${g.gold} PO restantes</span>${d !== undefined ? `<b style="color:${d >= 0 ? 'var(--c)' : 'var(--s)'}">${d >= 0 ? '+' : ''}${d} LP</b>` : ''}</div>
+        <div class="gunits">${units.map(u => `<div class="unit">${por(u.s, '', u.st)}<span class="uits">${u.it.map(i => item(i)).join('')}</span></div>`).join('')}</div></div></div>`; }).join('') || '<p class="mute">Aucune partie trouvée.</p>'}`;
+  drawLP(ME);
+}
+
+window.renderProfile = renderProfile;
+/* ---------- infobulles ---------- */
+const tip = $('#tip');
+function tipFor(el){
+  if (el.dataset.ch){ const c = CH[el.dataset.ch]; if (!c) return ''; return `<h4>${esc(cName(c.s))} <span class="mute">${c.c === 7 ? 'spécial' : c.c + ' PO'}</span></h4><div class="mute">${c.t.map(tName).map(esc).join(' · ')}</div>${c.a ? `<p style="margin:6px 0 0"><b>${esc(tl(c.a))}</b><br>${esc(para(c.d).slice(0, 300))}${para(c.d).length > 300 ? '…' : ''}</p>` : ''}${c.u ? `<p style="margin:6px 0 0;color:#ffd39a">🔒 ${esc(tl(c.u))}</p>` : ''}`; }
+  if (el.dataset.it){ const i = IT[el.dataset.it]; if (!i) return esc(iName(el.dataset.it)); return `<h4>${esc(iName(i.s))}</h4>${i.f.length ? `<div class="mute">${i.f.map(iName).map(esc).join(' + ')}</div>` : ''}${i.st ? `<div style="font-weight:600">${esc(tl(i.st))}</div>` : ''}<p style="margin:5px 0 0">${esc(para(i.d))}</p>`; }
+  if (el.dataset.tr){ const t = TR[el.dataset.tr]; if (!t) return ''; return `<h4>${tImg(t.s)}${esc(tName(t.s))}</h4><p style="margin:0 0 6px" class="mute">${esc(para(t.d).slice(0, 240))}${para(t.d).length > 240 ? '…' : ''}</p>${t.b.map(b => `<div><b>${b[0]}</b> : ${esc(tl(b[1]))}</div>`).join('')}`; }
+  return '';
+}
+function showTip(el){
+  const h = tipFor(el); if (!h) return hideTip();
+  tip.innerHTML = h; tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, ht = tip.offsetHeight;
+  let x = Math.min(Math.max(10, r.left + r.width / 2 - w / 2), innerWidth - w - 10), y = r.bottom + 8;
+  if (y + ht > innerHeight - 8) y = Math.max(8, r.top - ht - 8);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip(){ tip.style.display = 'none'; }
+const tgt = e => e.target.closest?.('[data-it],[data-ch],[data-tr]');
+document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const t = tgt(e); t ? showTip(t) : hideTip(); } });
+document.addEventListener('focusin', e => { const t = tgt(e); t ? showTip(t) : hideTip(); });
+document.addEventListener('click', e => { const t = tgt(e); if (t && !e.target.closest('.cmp,[data-pick]') && !(e.target.closest('.rowbtn'))) showTip(t); else if (!t) hideTip(); });
+addEventListener('scroll', hideTip, {passive: true});
+
+/* ---------- sélecteur de style ---------- */
+document.querySelectorAll('.skinpick [data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === document.documentElement.dataset.skin));
+document.querySelector('.skinpick [data-a]').setAttribute('aria-pressed', document.documentElement.dataset.anim !== 'off');
+document.querySelector('.skinpick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) { const on = document.documentElement.dataset.anim === 'off'; document.documentElement.dataset.anim = on ? 'on' : 'off'; try { localStorage.setItem('t19-anim', on ? 'on' : 'off'); } catch (x) {} b.setAttribute('aria-pressed', on); buildDecor(); return; } try { localStorage.setItem('t19-skin', b.dataset.s); } catch (x) {} document.documentElement.dataset.skin = b.dataset.s; document.querySelectorAll('.skinpick [data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); buildDecor(); });
+
+/* ---------- décor animé (selon le style) ---------- */
+function buildDecor(){
+  const box = $('#decor'); if (!box) return; box.innerHTML = ''; if (document.documentElement.dataset.anim === 'off') return;
+  let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const make = (kind, n, t0, t1, top) => Array.from({length: n}, () => `<i class="${kind}" style="left:${(r() * 100).toFixed(1)}%;${top ? `top:${(r() * top).toFixed(1)}%;` : ''}--s:${(0.6 + r() * 0.9).toFixed(2)};--t:${(t0 + r() * (t1 - t0)).toFixed(1)}s;--dl:-${(r() * 30).toFixed(1)}s;--x:${(r() * 160 - 80).toFixed(0)}px"></i>`).join('');
+  box.innerHTML = document.documentElement.dataset.skin === 'yoru'
+    ? make('star', 60, 2, 6, 55) + make('lantern', 12, 22, 38) + make('fly', 14, 3, 7, 95)
+    : make('petal', 26, 9, 21);
+}
+buildDecor();
+
+/* ---------- navigation ---------- */
+const VIEWS = ['compos','champions','traits','items','augments','suivi'], done = {};
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'compos';
+  VIEWS.forEach(x => $('#v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('#nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (!done[v]) { done[v] = 1; ({champions: renderChamps, traits: renderTraits, augments: renderAugs, suivi: () => { renderStats(); renderProfile(); }})[v]?.(); }
+  hideTip();
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+const dt = D.updated ? new Date(D.updated + 'T12:00:00') : null;
+$('#patch').textContent = 'Patch ' + (D.patch || '?');
+if (dt) $('#upd').textContent = 'Mis à jour le ' + dt.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'});
+$('#ver').textContent = DD.ver ? `Data Dragon ${DD.ver}.` : '';
+renderComps(); renderList(); route();
+}
+</script>
+</body>
+</html>
