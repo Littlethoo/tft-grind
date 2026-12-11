@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Dela+Gothic+One&family=Noto+Serif+JP:wght@600;900&display=swap">
 <script>{let s;try{s=new URLSearchParams(location.search).get("skin")||localStorage.getItem("t19-skin")}catch(e){}document.documentElement.dataset.skin=["sakura","yoru"].includes(s)?s:"sakura";try{document.documentElement.dataset.anim=localStorage.getItem("t19-anim")||"on"}catch(e){}}</script>
 <script>/* si une version plus récente est en ligne, la page se recharge dessus (contourne le cache du navigateur) */
-(function(){var cur="202612120034";if(cur.indexOf("__")===0||!window.fetch)return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(/^\d{12}$/.test(v)&&v>cur){var u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.href)}}).catch(function(){})})();</script>
+(function(){var cur="20261212003445";if(cur.indexOf("__")===0||!window.fetch)return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(/^\d{12,14}$/.test(v)&&v>cur){var u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.href)}}).catch(function(){})})();</script>
 <style>
 /* VOICE  gaming stats site (Mobalytics / OP.GG / DPM), dense, dark, made for long ranked sessions
    IDEA   a comp tier list where each row is a team: tier, name, active traits, the 8-9 units with stars and items, opening into the full guide
@@ -251,7 +251,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 @media(max-width:760px){.top{position:static}.rowbtn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rowbtn .units{grid-column:1/-1;order:3}.rowbg{width:100%;opacity:.1}.unit{width:46px}.por{width:44px;height:44px}.det{padding:12px}.patch span{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
-<link rel="stylesheet" href="skins.css?v=202612120034">
+<link rel="stylesheet" href="skins.css?v=20261212003445">
 </head>
 <body>
 <div id="decor" aria-hidden="true"></div>
@@ -356,11 +356,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </footer>
 <div id="tip" role="tooltip"></div>
 
-<script src="data.js?v=202612120034"></script>
-<script src="dd.js?v=202612120034"></script>
-<script src="fr.js?v=202612120034"></script>
-<script src="img-i.js?v=202612120034"></script>
-<script src="img-t.js?v=202612120034"></script>
+<script src="data.js?v=20261212003445"></script>
+<script src="dd.js?v=20261212003445"></script>
+<script src="fr.js?v=20261212003445"></script>
+<script src="img-i.js?v=20261212003445"></script>
+<script src="img-t.js?v=20261212003445"></script>
 <script>document.write('<script src="moi.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 {
