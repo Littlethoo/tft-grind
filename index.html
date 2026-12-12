@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Dela+Gothic+One&family=Noto+Serif+JP:wght@600;900&display=swap">
 <script>{let s;try{s=new URLSearchParams(location.search).get("skin")||localStorage.getItem("t19-skin")}catch(e){}document.documentElement.dataset.skin=["sakura","yoru"].includes(s)?s:"sakura";try{document.documentElement.dataset.anim=localStorage.getItem("t19-anim")||"on"}catch(e){}}</script>
 <script>/* si une version plus récente est en ligne, la page se recharge dessus (contourne le cache du navigateur) */
-(function(){var cur="20261212145435";if(cur.indexOf("__")===0||!window.fetch)return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(/^\d{12,14}$/.test(v)&&v>cur){var u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.href)}}).catch(function(){})})();</script>
+(function(){var cur="20261212164420";if(cur.indexOf("__")===0||!window.fetch)return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(/^\d{12,14}$/.test(v)&&v>cur){var u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.href)}}).catch(function(){})})();</script>
 <style>
 /* VOICE  gaming stats site (Mobalytics / OP.GG / DPM), dense, dark, made for long ranked sessions
    IDEA   a comp tier list where each row is a team: tier, name, active traits, the 8-9 units with stars and items, opening into the full guide
@@ -262,7 +262,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 @media(max-width:760px){.top{position:static}.rowbtn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rowbtn .units{grid-column:1/-1;order:3}.rowbg{width:100%;opacity:.1}.unit{width:46px}.por{width:44px;height:44px}.det{padding:12px}.patch span{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
-<link rel="stylesheet" href="skins.css?v=20261212145435">
+<link rel="stylesheet" href="skins.css?v=20261212164420">
 </head>
 <body>
 <div id="decor" aria-hidden="true"></div>
@@ -367,11 +367,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </footer>
 <div id="tip" role="tooltip"></div>
 
-<script src="data.js?v=20261212145435"></script>
-<script src="dd.js?v=20261212145435"></script>
-<script src="fr.js?v=20261212145435"></script>
-<script src="img-i.js?v=20261212145435"></script>
-<script src="img-t.js?v=20261212145435"></script>
+<script src="data.js?v=20261212164420"></script>
+<script src="dd.js?v=20261212164420"></script>
+<script src="fr.js?v=20261212164420"></script>
+<script src="img-i.js?v=20261212164420"></script>
+<script src="img-t.js?v=20261212164420"></script>
 <script>document.write('<script src="moi.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 {
@@ -641,15 +641,27 @@ const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
 const pc = x => Math.round(x * 100) + ' %';
 const trLabel = id => { const s = idSlug(id, 't'); return s ? tName(s) : pretty(String(id).replace(/^DA_|^TFT\d*_|19$/g, '').replace(/_?UniqueTrait/, '')); };
 const compCache = new WeakMap();
+/* objets de tank : un champion qui en porte surtout n'est pas un champion principal (celui qui fait les dégâts) */
+const isTankItem = i => /warmog|gargoyle|stoneplate|bramble|dragonsclaw|sunfire|redemption|protector|steadfast|evenshroud|spiritvisage|thornmail|frozenheart|fimbulwinter|crownguard/.test(String(idSlug(i, 'i') || i).toLowerCase().replace(/[^a-z]/g, ''));
+const mainCarryCache = new Map();
+const mainCarry = c => { if (!mainCarryCache.has(c.id)) { const d = c.board.filter(u => u[3].filter(i => !isTankItem(i)).length >= 2).sort((a, b) => b[3].length - a[3].length || (CH[b[0]]?.c || 0) - (CH[a[0]]?.c || 0)); mainCarryCache.set(c.id, d.length ? d[0][0] : carryOf(c)); } return mainCarryCache.get(c.id); };
 function gameComp(g){
   if (compCache.has(g)) return compCache.get(g);
+  /* une partie = une compo seulement si un champion principal de la compo (celui qui porte les objets dans le guide)
+     portait aussi au moins 2 objets chez toi, et que la moitié du plateau colle ; ou si le plateau est presque identique */
   const mine = new Set((g.u || []).map(u => idSlug(u[0], 'c')).filter(Boolean));
-  let best = null, bs = 0;
-  D.comps.forEach(c => { let n = 0; new Set(c.board.map(u => u[0])).forEach(x => mine.has(x) && n++); if (n > bs) { bs = n; best = c; } });
-  const r = bs >= 4 ? best : null; compCache.set(g, r); return r;
+  const myCarries = new Set((g.u || []).filter(u => (u[2] || []).filter(i => !isTankItem(i)).length >= 2).map(u => idSlug(u[0], 'c')).filter(Boolean));
+  let best = null, bs = -1;
+  D.comps.forEach(c => {
+    if (!myCarries.has(mainCarry(c))) return;
+    const set = new Set(c.board.map(u => u[0])); let n = 0; set.forEach(x => mine.has(x) && n++);
+    if (n >= Math.max(4, Math.ceil(set.size / 2)) && n > bs) { bs = n; best = c; }
+  });
+  compCache.set(g, best); return best;
 }
 const mainTrait = g => ((g.tr || []).slice().sort((a, b) => b[3] - a[3] || b[1] - a[1])[0] || [])[0];
-const gameLabel = g => { const c = gameComp(g); return c ? c.n : 'Hors méta' + (mainTrait(g) ? ' · ' + trLabel(mainTrait(g)) : ''); };
+const myCarry = g => { const u = (g.u || []).slice().sort((a, b) => (b[2] || []).filter(i => !isTankItem(i)).length - (a[2] || []).filter(i => !isTankItem(i)).length || (CH[idSlug(b[0], 'c')]?.c || 0) - (CH[idSlug(a[0], 'c')]?.c || 0))[0]; return u && (u[2] || []).length >= 2 ? idSlug(u[0], 'c') : null; };
+const gameLabel = g => { const c = gameComp(g); if (c) return c.n; const k = myCarry(g), t = mainTrait(g); return [k ? cName(k) : '', t ? trLabel(t) : ''].filter(Boolean).join(' ') + ' (hors tier list)'; };
 
 function lpPerGame(ME, ranked){
   const out = {}, snaps = snapsOf(ME);
@@ -669,12 +681,12 @@ const isReroll = c => /slow-roll/.test(c.ps);
 const de = s => (/^[aeiouyhâéèêîôAEIOUYHÉ]/.test(s) ? 'd\'' : 'de ') + s;
 const STYLEP = {'5-slow-roll': 'on reste niveau 5 et on relance la boutique pour passer ses champions en 3 étoiles', '6-slow-roll': 'on reste niveau 6 et on relance la boutique pour passer ses champions en 3 étoiles', '7-slow-roll': 'on reste niveau 7 et on relance la boutique pour passer ses champions en 3 étoiles', 'fast-8': 'on garde son or pour monter vite niveau 8, puis on relance la boutique', 'fast-9': 'on garde son or pour monter vite niveau 9, puis on relance la boutique'};
 function compIntro(c){
-  const carry = carryOf(c), tr = traitsOf(c.board).filter(t => t.lvl).slice(0, 2).map(t => tName(t.s));
+  const carry = mainCarry(c), tr = traitsOf(c.board).filter(t => t.lvl).slice(0, 2).map(t => tName(t.s));
   return `Compo classée ${c.tier.toUpperCase()} dans la tier list, construite autour ${de(cName(carry))}${tr.length ? ` avec les traits ${tr.join(' et ')}` : ''} (${STYLEP[c.ps] || STYLE[c.ps] || c.ps}).`;
 }
 /* compare tes parties avec le guide d'une compo */
 function compDiag(c, games){
-  const n = games.length, carry = carryOf(c), rec = (c.board.find(u => u[0] === carry) || [])[3] || [];
+  const n = games.length, carry = mainCarry(c), rec = (c.board.find(u => u[0] === carry) || [])[3] || [];
   const want = isReroll(c) ? 3 : (CH[carry]?.c || 1) >= 5 ? 1 : 2, tl8 = targetLvl(c), out = {bad: [], good: [], todo: []};
   const withC = games.map(g => unitIn(g, carry)).filter(Boolean);
   const miss = n - withC.length;
@@ -795,18 +807,19 @@ function insights(G){
   G.forEach(g => { const c = gameComp(g), k = c ? c.id : '~' + gameLabel(g); (groups[k] = groups[k] || {c, k: c ? c.n : gameLabel(g), g: []}).g.push(g); });
   const gl = Object.values(groups).map(x => ({...x, n: x.g.length, avg: mean(x.g.map(g => g.place)), t4: x.g.filter(g => g.place <= 4).length / x.g.length}));
   const solid = gl.filter(x => x.c && x.n >= 2).sort((a, b) => a.avg - b.avg);
-  if (solid.length) { const b = solid[0]; if (b.avg < avg) { const d = compDiag(b.c, b.g); out.push({s: 'ok', t: `Ta meilleure compo : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de parties dans les 4 premiers, sur ${b.n} parties.`, comp: b.c, why: d.good, whyT: 'Ce qui marche', todo: ['Joue-la dès que tes composants vont avec : c\'est ta valeur sûre pour monter.']}); } }
-  if (solid.length > 1) { const b = solid[solid.length - 1]; if (b.n >= 3 && b.avg >= 4.8 && b.avg > avg + .4) { const d = compDiag(b.c, b.g); out.push({s: 'bad', prio: `Arrête de la jouer pour l'instant, ou corrige ceci : ${d.bad[0] || 'lance-la seulement avec les bons composants.'}`, t: `Compo qui te fait perdre des LP : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de parties dans les 4 premiers, sur ${b.n} parties.`, comp: b.c, why: d.bad.length ? d.bad : ['Rien d\'anormal sur tes plateaux : elle était sans doute jouée par d\'autres joueurs, ou lancée sans les bons composants.'], whyT: 'Ce qui coince', todo: d.todo}); } }
+  if (solid.length) { const b = solid[0]; if (b.avg < avg) { const d = compDiag(b.c, b.g); out.push({s: 'ok', t: `Ta meilleure compo : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de parties dans les 4 premiers, sur ${b.n} parties. Parties comptées : ${gamesTxt(b.g)}.`, comp: b.c, why: d.good, whyT: 'Ce qui marche', todo: ['Joue-la dès que tes composants vont avec : c\'est ta valeur sûre pour monter.']}); } }
+  if (solid.length > 1) { const b = solid[solid.length - 1]; if (b.n >= 3 && b.avg >= 4.8 && b.avg > avg + .4) { const d = compDiag(b.c, b.g); out.push({s: 'bad', prio: `Arrête de la jouer pour l'instant, ou corrige ceci : ${d.bad[0] || 'lance-la seulement avec les bons composants.'}`, t: `Compo qui te fait perdre des LP : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de parties dans les 4 premiers, sur ${b.n} parties. Parties comptées : ${gamesTxt(b.g)}.`, comp: b.c, why: d.bad.length ? d.bad : ['Rien d\'anormal sur tes plateaux : elle était sans doute jouée par d\'autres joueurs, ou lancée sans les bons composants.'], whyT: 'Ce qui coince', todo: d.todo}); } }
   const top = gl.slice().sort((a, b) => b.n - a.n)[0];
   if (top && top.c && top.n / n >= .4 && top.avg > avg + .3) out.push({s: 'warn', t: `Tu joues trop souvent « ${top.k} »`, f: `${nb(top.n, n)} avec cette compo, pour une place moyenne de ${top.avg.toFixed(2)} : moins bien que ta moyenne. Si tu la joues à chaque fois, même quand la partie ne s'y prête pas, tu perds des LP.`, comp: top.c, todo: ['Apprends une deuxième compo d\'un autre style (une où l\'on monte vite niveau 8 si celle-ci se joue en relançant la boutique, et inversement).', 'Choisis selon tes composants (onglet Compos, « Mes composants ») et les champions que tu trouves en début de partie.']});
   const meta = G.filter(g => gameComp(g)), off = G.filter(g => !gameComp(g));
-  if (off.length / n >= .4 && off.length >= 3) out.push({s: off.length >= 3 && meta.length >= 3 && mean(off.map(g => g.place)) > mean(meta.map(g => g.place)) ? 'bad' : 'warn', t: 'Trop de parties sans compo précise', f: `${nb(off.length, n)} ne ressemblent à aucune compo de la tier list (moins de 4 champions en commun)` + (meta.length >= 3 ? `. Place moyenne ${mean(off.map(g => g.place)).toFixed(2)} dans ces parties, contre ${mean(meta.map(g => g.place)).toFixed(2)} quand tu suis une compo de la tier list.` : '.'), todo: ['Choisis une compo précise dès l\'étape 3 et vise son plateau final.', 'Les compos S et A sont testées sur des milliers de parties : c\'est le moyen le plus fiable de monter.']});
+  if (off.length / n >= .4 && off.length >= 3 && meta.length >= 3 && mean(off.map(g => g.place)) >= mean(meta.map(g => g.place)) + .5) out.push({s: 'warn', t: 'Tu fais mieux en suivant la tier list', f: `${nb(off.length, n)} ne correspondent à aucune compo de la tier list (son champion principal n'était pas ton champion avec les objets). Place moyenne ${mean(off.map(g => g.place)).toFixed(2)} dans ces parties, contre ${mean(meta.map(g => g.place)).toFixed(2)} quand tu suis une compo de la tier list.`, todo: ['Choisis une compo précise dès l\'étape 3 et vise son plateau final.', 'Les compos S et A sont testées sur des milliers de parties : c\'est le moyen le plus fiable de monter.']});
   /* série noire */
   const chrono = G.slice().sort((a, b) => a.t - b.t), after = [];
   for (let i = 2; i < chrono.length; i++) if (chrono[i - 1].place >= 5 && chrono[i - 2].place >= 5 && chrono[i].t - chrono[i - 1].t < 3 * 3600e3) after.push(chrono[i].place);
   if (after.length >= 3 && mean(after) > avg + .5) out.push({s: 'warn', t: 'Attention aux séries noires', f: `Après deux parties d'affilée entre la 5e et la 8e place, la suivante finit en moyenne ${mean(after).toFixed(2)}e (contre ${avg.toFixed(2)} d'habitude), sur ${after.length} cas. L'énervement fait mal jouer.`, todo: ['Fais une pause de 15 minutes après deux mauvaises parties.']});
   return out.sort((a, b) => ({bad: 0, warn: 1, ok: 2}[a.s] - {bad: 0, warn: 1, ok: 2}[b.s]));
 }
+const gamesTxt = gs => gs.slice().sort((a, b) => b.t - a.t).map(g => `${g.place}e le ${new Date(g.t).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})} à ${new Date(g.t).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}`).join(', ');
 /* les 3 choses à travailler en premier */
 function priorities(sk, ins){
   const weak = sk.filter(s => s.score < 44).sort((a, b) => a.score - b.score).map(s => ({t: s.name, f: s.tip}));
@@ -839,7 +852,7 @@ const SEVT = {bad: 'Lacune', warn: 'À améliorer', ok: 'Point fort'};
 const insHTML = i => `<div class="ins"><span class="sev ${i.s}"></span><div>
   <div class="ihd"><span class="itag ${i.s}">${SEVT[i.s]}</span><b>${esc(i.t)}</b></div>
   <p>${esc(i.f)}</p>
-  ${i.comp ? `<div class="icomp">${i.comp.board.slice().sort((a, b) => (CH[b[0]]?.c || 0) - (CH[a[0]]?.c || 0)).slice(0, 6).map(u => por(u[0], u[0] === carryOf(i.comp) ? 'cy' : '', u[1])).join('')}<button type="button" class="golink" data-open="${esc(i.comp.id)}">Voir le guide ›</button></div>` : ''}
+  ${i.comp ? `<div class="icomp">${i.comp.board.slice().sort((a, b) => (CH[b[0]]?.c || 0) - (CH[a[0]]?.c || 0)).slice(0, 6).map(u => por(u[0], u[0] === mainCarry(i.comp) ? 'cy' : '', u[1])).join('')}<button type="button" class="golink" data-open="${esc(i.comp.id)}">Voir le guide ›</button></div>` : ''}
   ${i.why && i.why.length ? `<div class="isub">${esc(i.whyT)}</div><ul class="ilist">${i.why.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   ${i.todo && i.todo.length ? `<div class="isub">À faire</div><ul class="ilist todo">${i.todo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 </div></div>`;
