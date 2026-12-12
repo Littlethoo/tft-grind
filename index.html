@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Dela+Gothic+One&family=Noto+Serif+JP:wght@600;900&display=swap">
 <script>{let s;try{s=new URLSearchParams(location.search).get("skin")||localStorage.getItem("t19-skin")}catch(e){}document.documentElement.dataset.skin=["sakura","yoru"].includes(s)?s:"sakura";try{document.documentElement.dataset.anim=localStorage.getItem("t19-anim")||"on"}catch(e){}}</script>
 <script>/* si une version plus récente est en ligne, la page se recharge dessus (contourne le cache du navigateur) */
-(function(){var cur="20261212145122";if(cur.indexOf("__")===0||!window.fetch)return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(/^\d{12,14}$/.test(v)&&v>cur){var u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.href)}}).catch(function(){})})();</script>
+(function(){var cur="20261212145435";if(cur.indexOf("__")===0||!window.fetch)return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(/^\d{12,14}$/.test(v)&&v>cur){var u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.href)}}).catch(function(){})})();</script>
 <style>
 /* VOICE  gaming stats site (Mobalytics / OP.GG / DPM), dense, dark, made for long ranked sessions
    IDEA   a comp tier list where each row is a team: tier, name, active traits, the 8-9 units with stars and items, opening into the full guide
@@ -262,7 +262,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 @media(max-width:760px){.top{position:static}.rowbtn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rowbtn .units{grid-column:1/-1;order:3}.rowbg{width:100%;opacity:.1}.unit{width:46px}.por{width:44px;height:44px}.det{padding:12px}.patch span{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
-<link rel="stylesheet" href="skins.css?v=20261212145122">
+<link rel="stylesheet" href="skins.css?v=20261212145435">
 </head>
 <body>
 <div id="decor" aria-hidden="true"></div>
@@ -367,11 +367,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </footer>
 <div id="tip" role="tooltip"></div>
 
-<script src="data.js?v=20261212145122"></script>
-<script src="dd.js?v=20261212145122"></script>
-<script src="fr.js?v=20261212145122"></script>
-<script src="img-i.js?v=20261212145122"></script>
-<script src="img-t.js?v=20261212145122"></script>
+<script src="data.js?v=20261212145435"></script>
+<script src="dd.js?v=20261212145435"></script>
+<script src="fr.js?v=20261212145435"></script>
+<script src="img-i.js?v=20261212145435"></script>
+<script src="img-t.js?v=20261212145435"></script>
 <script>document.write('<script src="moi.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 {
@@ -778,11 +778,9 @@ function insights(G){
   else out.push({s: 'ok', t: 'Tu finis souvent dans les 4 premiers', f: `${pc(t4)} de tes parties dans les 4 premiers (place moyenne ${avg.toFixed(2)}) : c'est au-dessus des ~55 % qu'il faut pour gagner des LP régulièrement.`});
   if (t4 >= .5 && w < .17) out.push({s: 'warn', t: 'Peu de victoires', f: `Tu gagnes seulement ${pc(w)} de tes parties (${G.filter(g => g.place === 1).length} sur ${n}) alors que tu finis souvent dans les 4 premiers. Une 1re ou 2e place rapporte beaucoup plus de LP qu'une 3e ou 4e.`, todo: ['En fin de partie, dépense tout ton or : passe tes champions à 4-5 PO en 2 étoiles.', 'Monte niveau 9 si ton plateau tient déjà bien au niveau 8.', 'Regarde le plateau du dernier adversaire et éloigne ton champion principal de ses assassins.']});
   /* forme récente */
-  if (n >= 12) {
-    const ch = G.slice().sort((a, b) => b.t - a.t), k = Math.min(10, Math.floor(n / 2)), last = mean(ch.slice(0, k).map(g => g.place)), before = mean(ch.slice(k).map(g => g.place));
-    if (before - last >= .5) out.push({s: 'ok', t: 'Tu progresses', f: `Place moyenne ${last.toFixed(2)} sur tes ${k} dernières parties, contre ${before.toFixed(2)} avant. Continue comme ça.`});
-    else if (last - before >= .5) out.push({s: 'warn', t: 'Tu es en baisse ces derniers temps', f: `Place moyenne ${last.toFixed(2)} sur tes ${k} dernières parties, contre ${before.toFixed(2)} avant.`, todo: ['Reviens à la compo qui te réussit le mieux (voir plus bas).', 'Si tu enchaînes les mauvaises parties, fais une pause : la fatigue coûte des LP.']});
-  }
+  const fm = formOf(G);
+  if (fm && fm.trend > 0) out.push({s: 'ok', t: 'Tu progresses', f: `Place moyenne ${fm.last.toFixed(2)} sur tes ${fm.k} dernières parties, contre ${fm.before.toFixed(2)} avant : un écart assez grand pour ne pas être juste de la chance. Continue comme ça.`});
+  else if (fm && fm.trend < 0) out.push({s: 'warn', t: 'Tu es en baisse ces derniers temps', f: `Place moyenne ${fm.last.toFixed(2)} sur tes ${fm.k} dernières parties, contre ${fm.before.toFixed(2)} avant : un écart trop grand pour être juste de la malchance.`, todo: ['Reviens à la compo qui te réussit le mieux (voir plus bas).', 'Si tu enchaînes les mauvaises parties, fais une pause : la fatigue coûte des LP.']});
   /* morts précoces : détail des étapes */
   const bot = G.filter(g => g.place >= 5), early = bot.filter(g => stageNum(g.round) <= 4);
   if (early.length / n >= .2) out.push({s: 'bad', t: 'Tu es éliminé trop tôt', f: `${nb(early.length, n)} se terminent avant l'étape 5 (éliminé en ${early.map(g => stageOf(g.round)).slice(0, 5).join(', ')}…). Ton début de partie est trop faible pour que ta compo ait le temps de se monter.`, todo: ['Niveau 4 en 2-1 et niveau 5 en 2-5 : place tes meilleurs champions, même hors de ta compo.', 'Fabrique un objet tôt (le plus utile pour ton plateau du moment) au lieu de garder tous les composants.', 'Sous 50 PV à l\'étape 3, dépense de l\'or pour renforcer ton plateau au lieu d\'économiser.']});
@@ -818,6 +816,16 @@ function priorities(sk, ins){
   const best = sk.slice().sort((a, b) => b.score - a.score)[0];
   return {list: out, best: best && best.score >= 56 ? best : null};
 }
+/* forme : 10 dernières parties contre les précédentes. En TFT une place varie beaucoup d'une partie à l'autre,
+   donc on ne parle de progrès ou de baisse que si l'écart dépasse ce que le hasard donne d'habitude (≈ 1,5 erreur type) */
+function formOf(G){
+  const n = G.length; if (n < 12) return null;
+  const ch = G.slice().sort((a, b) => b.t - a.t), k = Math.min(10, Math.floor(n / 2));
+  const L = ch.slice(0, k).map(g => g.place), B = ch.slice(k).map(g => g.place), all = ch.map(g => g.place), m = mean(all);
+  const sd = Math.sqrt(mean(all.map(x => (x - m) ** 2))) || 2.2, se = sd * Math.sqrt(1 / L.length + 1 / B.length);
+  const last = mean(L), before = mean(B), d = before - last;
+  return {k, last, before, d, trend: Math.abs(d) >= Math.max(.5, 1.5 * se) ? Math.sign(d) : 0};
+}
 /* tout ce qu'il faut pour analyser un joueur */
 function analyse(p){
   if (!p || p.error) return null;
@@ -825,7 +833,7 @@ function analyse(p){
   const all = (p.games || []).filter(g => g.set === cur), ranked = all.filter(g => g.q === 1100), G = ranked.length >= 5 ? ranked : all;
   const ch = G.slice().sort((a, b) => b.t - a.t), k = Math.min(10, ch.length);
   return {all, ranked, G, avg: mean(G.map(g => g.place)), t4: G.length ? G.filter(g => g.place <= 4).length / G.length : 0,
-    form: ch.length >= 12 ? mean(ch.slice(k).map(g => g.place)) - mean(ch.slice(0, k).map(g => g.place)) : null, sk: skills(G)};
+    form: formOf(G), sk: skills(G)};
 }
 const SEVT = {bad: 'Lacune', warn: 'À améliorer', ok: 'Point fort'};
 const insHTML = i => `<div class="ins"><span class="sev ${i.s}"></span><div>
@@ -942,9 +950,9 @@ function playerBar(PL, keyError){
   const tabs = PL.length > 1 ? `<div class="pills" id="plTabs" style="margin-bottom:12px">${PL.map((p, i) => `<button type="button" class="pill" data-i="${i}" aria-pressed="${i === curPlayer}">${esc(p.riotId)}${p.rank ? ` · ${esc(rankTxt(p.rank))}` : ''}</button>`).join('')}</div>` : '';
   const warn = keyError ? `<div class="unl" style="margin-bottom:12px">La clé API Riot a expiré : ces profils datent de la dernière mise à jour réussie. Demande à Claude une « nouvelle clé ».</div>` : '';
   const A = PL.map(analyse);
-  const form = a => !a || a.form === null ? '<span class="mute">–</span>' : a.form >= .3 ? '<span style="color:var(--c)">↗ en progrès</span>' : a.form <= -.3 ? '<span style="color:var(--s)">↘ en baisse</span>' : '<span class="mute">→ stable</span>';
+  const form = a => { const f = a && a.form; if (!f) return '<span class="mute" title="Moins de 12 parties classées : pas assez pour juger">–</span>'; const tip = `${f.k} dernières : ${f.last.toFixed(2)} de place moyenne · avant : ${f.before.toFixed(2)}`; return f.trend > 0 ? `<span style="color:var(--c)" title="${tip}">↗ en progrès</span>` : f.trend < 0 ? `<span style="color:var(--s)" title="${tip}">↘ en baisse</span>` : `<span class="mute" title="${tip} (écart trop petit pour conclure)">→ stable</span>`; };
   const bestW = a => { const s = (a && a.sk || []).slice().sort((x, y) => y.score - x.score); return s.length ? [s[0], s[s.length - 1]] : [null, null]; };
-  const group = PL.length > 1 ? `<div class="card" style="margin-bottom:16px"><h3>Le groupe</h3><div class="scroll"><table class="tbl grp"><thead><tr><th>Joueur</th><th>Rang</th><th class="num">Place moy.</th><th class="num">Top 4</th><th>Forme</th><th>Point fort</th><th>À travailler</th></tr></thead><tbody>${PL.map((p, i) => { const a = A[i], [b, w] = bestW(a); return `<tr data-i="${i}" class="${i === curPlayer ? 'on' : ''}" tabindex="0"><td><b>${esc(p.riotId)}</b></td><td style="color:${p.rank ? TCOL[p.rank.tier] : 'var(--mute)'};white-space:nowrap">${esc(p.error ? 'Erreur' : rankTxt(p.rank))}${p.rank ? ` · ${p.rank.lp} LP` : ''}</td><td class="num">${a && a.G.length ? a.avg.toFixed(2) : '–'}</td><td class="num">${a && a.G.length ? pc(a.t4) : '–'}</td><td style="white-space:nowrap">${form(a)}</td><td>${b && b.score >= 50 ? esc(b.name) : '<span class="mute">–</span>'}</td><td>${w && w.score < 50 ? esc(w.name) : '<span class="mute">–</span>'}</td></tr>`; }).join('')}</tbody></table></div><p class="small mute" style="margin:8px 0 0">Calculé sur les parties classées du set en cours. « Forme » compare les 10 dernières parties aux précédentes. Clique sur un joueur pour voir son analyse.</p></div>` : '';
+  const group = PL.length > 1 ? `<div class="card" style="margin-bottom:16px"><h3>Le groupe</h3><div class="scroll"><table class="tbl grp"><thead><tr><th>Joueur</th><th>Rang</th><th class="num">Place moy.</th><th class="num">Top 4</th><th>Forme</th><th>Point fort</th><th>À travailler</th></tr></thead><tbody>${PL.map((p, i) => { const a = A[i], [b, w] = bestW(a); return `<tr data-i="${i}" class="${i === curPlayer ? 'on' : ''}" tabindex="0"><td><b>${esc(p.riotId)}</b></td><td style="color:${p.rank ? TCOL[p.rank.tier] : 'var(--mute)'};white-space:nowrap">${esc(p.error ? 'Erreur' : rankTxt(p.rank))}${p.rank ? ` · ${p.rank.lp} LP` : ''}</td><td class="num">${a && a.G.length ? a.avg.toFixed(2) : '–'}</td><td class="num">${a && a.G.length ? pc(a.t4) : '–'}</td><td style="white-space:nowrap">${form(a)}</td><td>${b && b.score >= 50 ? esc(b.name) : '<span class="mute">–</span>'}</td><td>${w && w.score < 50 ? esc(w.name) : '<span class="mute">–</span>'}</td></tr>`; }).join('')}</tbody></table></div><p class="small mute" style="margin:8px 0 0">Calculé sur les parties classées du set en cours. « Forme » compare les 10 dernières parties aux précédentes, et n'affiche une hausse ou une baisse que si l'écart est trop grand pour être dû à la chance (survole pour les chiffres). Clique sur un joueur pour voir son analyse.</p></div>` : '';
   return warn + tabs + group;
 }
 $('#profile').addEventListener('click', e => { const go = e.target.closest('[data-open]'); if (go) { open = go.dataset.open; store.set('t19-open', open); renderList(); location.hash = 'compos'; setTimeout(() => document.querySelector(`.row[data-id="${CSS.escape(open)}"]`)?.scrollIntoView({block: 'start'}), 60); return; } const b = e.target.closest('#plTabs .pill, .grp tr[data-i]'); if (!b) return; curPlayer = +b.dataset.i; store.set('t19-player', curPlayer); renderProfile(); });
