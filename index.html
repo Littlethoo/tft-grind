@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Dela+Gothic+One&family=Noto+Serif+JP:wght@600;900&display=swap">
 <script>{let s;try{s=new URLSearchParams(location.search).get("skin")||localStorage.getItem("t19-skin")}catch(e){}document.documentElement.dataset.skin=["sakura","yoru"].includes(s)?s:"sakura";try{document.documentElement.dataset.anim=localStorage.getItem("t19-anim")||"on"}catch(e){}}</script>
 <script>/* si une version plus récente est en ligne, la page se recharge dessus (contourne le cache du navigateur) */
-(function(){var cur="20261212140910";if(cur.indexOf("__")===0||!window.fetch)return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(/^\d{12,14}$/.test(v)&&v>cur){var u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.href)}}).catch(function(){})})();</script>
+(function(){var cur="20261212143531";if(cur.indexOf("__")===0||!window.fetch)return;fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(/^\d{12,14}$/.test(v)&&v>cur){var u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.href)}}).catch(function(){})})();</script>
 <style>
 /* VOICE  gaming stats site (Mobalytics / OP.GG / DPM), dense, dark, made for long ranked sessions
    IDEA   a comp tier list where each row is a team: tier, name, active traits, the 8-9 units with stars and items, opening into the full guide
@@ -235,6 +235,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 .itag.warn{background:rgba(240,199,94,.15);color:var(--a)}.itag.bad{background:rgba(255,90,106,.15);color:var(--s)}
 .icomp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px}.icomp .por{width:38px;height:38px}.icomp .por.cy{outline:2px solid var(--b);outline-offset:1px}
 .golink{margin-left:auto;background:none;border:1px solid var(--line);color:var(--acc);border-radius:7px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer}.golink:hover{border-color:var(--acc)}
+.brief{margin-bottom:16px;border-color:rgba(34,211,238,.35)}
+.prio{margin:0;padding-left:22px;display:grid;gap:8px}.prio li::marker{color:var(--acc);font-weight:700}.prio b{display:block}.prio span{color:#c9cfdc;font-size:14px}
+.sks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.sk p{margin:6px 0 0;font-size:14px;color:#c9cfdc}.sk .sktip{color:var(--acc)}
+.skh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.skl{font:700 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.skl.ok{background:rgba(61,220,132,.15);color:var(--c)}.skl.mid{background:rgba(255,255,255,.08);color:var(--mute)}.skl.warn{background:rgba(240,199,94,.15);color:var(--a)}.skl.bad{background:rgba(255,90,106,.15);color:var(--s)}
+.skbar{position:relative;height:10px;border-radius:5px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.skbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--mute)}.skbar i.ok{background:var(--c)}.skbar i.warn{background:var(--a)}.skbar i.bad{background:var(--s)}
+.skbar em{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.8}
+.grp tr[data-i]{cursor:pointer}.grp tr[data-i]:hover td{background:rgba(255,255,255,.03)}.grp tr.on td{background:rgba(34,211,238,.07)}
 .isub{margin:10px 0 3px;font:700 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .ilist{margin:0;padding-left:18px;font-size:14px;color:#c9cfdc}.ilist li{margin:3px 0}.ilist.todo li::marker{content:'→ ';color:var(--acc)}
 .game{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:10px;margin-bottom:6px}
@@ -251,7 +262,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 @media(max-width:760px){.top{position:static}.rowbtn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rowbtn .units{grid-column:1/-1;order:3}.rowbg{width:100%;opacity:.1}.unit{width:46px}.por{width:44px;height:44px}.det{padding:12px}.patch span{display:none}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
-<link rel="stylesheet" href="skins.css?v=20261212140910">
+<link rel="stylesheet" href="skins.css?v=20261212143531">
 </head>
 <body>
 <div id="decor" aria-hidden="true"></div>
@@ -356,11 +367,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 </footer>
 <div id="tip" role="tooltip"></div>
 
-<script src="data.js?v=20261212140910"></script>
-<script src="dd.js?v=20261212140910"></script>
-<script src="fr.js?v=20261212140910"></script>
-<script src="img-i.js?v=20261212140910"></script>
-<script src="img-t.js?v=20261212140910"></script>
+<script src="data.js?v=20261212143531"></script>
+<script src="dd.js?v=20261212143531"></script>
+<script src="fr.js?v=20261212143531"></script>
+<script src="img-i.js?v=20261212143531"></script>
+<script src="img-t.js?v=20261212143531"></script>
 <script>document.write('<script src="moi.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 {
@@ -649,16 +660,17 @@ function lpPerGame(ME, ranked){
   return out;
 }
 
-/* Analyse : chaque conseil = constat chiffré + causes + actions concrètes */
+/* Analyse : chaque conseil = constat chiffré + causes + actions concrètes, en mots simples */
 const nb = (k, n) => `${k} partie${k > 1 ? 's' : ''} sur ${n}`;
 const unitIn = (g, s) => (g.u || []).find(u => idSlug(u[0], 'c') === s);
 const targetLvl = c => c.ps === 'fast-9' ? 9 : 8;
 const lvStage = (c, lvl) => (c.lev || []).find(l => +l[0] === lvl)?.[1];
 const isReroll = c => /slow-roll/.test(c.ps);
 const de = s => (/^[aeiouyhâéèêîôAEIOUYHÉ]/.test(s) ? 'd\'' : 'de ') + s;
+const STYLEP = {'5-slow-roll': 'on reste niveau 5 et on relance la boutique pour passer ses champions en 3 étoiles', '6-slow-roll': 'on reste niveau 6 et on relance la boutique pour passer ses champions en 3 étoiles', '7-slow-roll': 'on reste niveau 7 et on relance la boutique pour passer ses champions en 3 étoiles', 'fast-8': 'on garde son or pour monter vite niveau 8, puis on relance la boutique', 'fast-9': 'on garde son or pour monter vite niveau 9, puis on relance la boutique'};
 function compIntro(c){
   const carry = carryOf(c), tr = traitsOf(c.board).filter(t => t.lvl).slice(0, 2).map(t => tName(t.s));
-  return `Compo tier ${c.tier.toUpperCase()} (${STYLE[c.ps] || c.ps}) jouée autour ${de(cName(carry))}${tr.length ? `, avec les traits ${tr.join(' et ')}` : ''}.`;
+  return `Compo classée ${c.tier.toUpperCase()} dans la tier list, construite autour ${de(cName(carry))}${tr.length ? ` avec les traits ${tr.join(' et ')}` : ''} (${STYLEP[c.ps] || STYLE[c.ps] || c.ps}).`;
 }
 /* compare tes parties avec le guide d'une compo */
 function compDiag(c, games){
@@ -666,64 +678,154 @@ function compDiag(c, games){
   const want = isReroll(c) ? 3 : (CH[carry]?.c || 1) >= 5 ? 1 : 2, tl8 = targetLvl(c), out = {bad: [], good: [], todo: []};
   const withC = games.map(g => unitIn(g, carry)).filter(Boolean);
   const miss = n - withC.length;
-  if (miss) out.bad.push(`${cName(carry)}, le carry de la compo, n'était pas sur ton plateau final dans ${nb(miss, n)}.`);
+  if (miss) out.bad.push(`${cName(carry)}, le champion principal de la compo (celui qui porte les objets), n'était pas sur ton plateau à la fin dans ${nb(miss, n)}.`);
   if (withC.length) {
     const lowStar = withC.filter(u => u[1] < want).length;
-    if (want > 1 && lowStar) out.bad.push(`${cName(carry)} est resté ${want === 3 ? 'en dessous de 3★' : 'à 1★'} dans ${nb(lowStar, withC.length)} : ${want === 3 ? 'en reroll, c\'est le 3★ qui fait gagner' : 'un carry 1★ ne tient pas en fin de partie'}.`);
-    else if (want > 1) out.good.push(`${cName(carry)} ${want === 3 ? '3★' : 'au moins 2★'} à chaque fois.`);
+    if (want > 1 && lowStar) out.bad.push(`${cName(carry)} est resté ${want === 3 ? 'en dessous de 3 étoiles' : 'à 1 étoile'} dans ${nb(lowStar, withC.length)} : ${want === 3 ? 'dans cette compo, c\'est le passage en 3 étoiles qui fait gagner' : 'un champion principal à 1 étoile ne tient pas en fin de partie'}.`);
+    else if (want > 1) out.good.push(`${cName(carry)} ${want === 3 ? 'en 3 étoiles' : 'en 2 étoiles ou plus'} à chaque fois.`);
     const recIt = mean(withC.map(u => (u[2] || []).filter(i => rec.includes(idSlug(i, 'i'))).length));
     const full = mean(withC.map(u => (u[2] || []).filter(i => !/Component/.test(i)).length));
-    if (rec.length && recIt < 1.5) out.bad.push(`Il ne portait en moyenne que ${recIt.toFixed(1)} des ${rec.length} objets conseillés (${rec.map(iName).join(', ')}).`);
+    if (rec.length && recIt < 1.5) out.bad.push(`Il portait en moyenne seulement ${recIt.toFixed(1)} des ${rec.length} objets conseillés (${rec.map(iName).join(', ')}).`);
     else if (rec.length) out.good.push(`${recIt.toFixed(1)} objets conseillés sur ${rec.length} en moyenne sur ${cName(carry)}.`);
     if (full < 2.5 && recIt >= 1.5) out.bad.push(`Il n'avait que ${full.toFixed(1)} objets terminés en moyenne : il lui en faut 3.`);
   }
   const fin = new Set(c.board.map(u => u[0])), have = mean(games.map(g => new Set((g.u || []).map(u => idSlug(u[0], 'c')).filter(s => fin.has(s))).size));
-  if (have < fin.size - 2) out.bad.push(`Ton plateau final n'avait en moyenne que ${have.toFixed(1)} des ${fin.size} unités de la compo : tu ne l'as pas terminée.`);
+  if (have < fin.size - 2) out.bad.push(`À la fin, ton plateau n'avait en moyenne que ${have.toFixed(1)} des ${fin.size} champions de la compo : tu ne l'as pas terminée.`);
   const late = games.filter(g => stageNum(g.round) >= 5);
-  if (late.length) { const lv = mean(late.map(g => g.lvl)); if (lv < tl8 - .4) out.bad.push(`Niveau moyen ${lv.toFixed(1)} en fin de partie alors que la compo se joue niveau ${tl8}.`); }
+  if (late.length) { const lv = mean(late.map(g => g.lvl)); if (lv < tl8 - .4) out.bad.push(`Niveau moyen ${lv.toFixed(1)} en fin de partie, alors que cette compo se joue niveau ${tl8}.`); }
+  const contested = games.filter(g => hasLob(g) && g.lob.some(o => o[6])).length;
+  if (contested >= 2) out.bad.push(`Un autre joueur prenait aussi ${cName(carry)} dans ${nb(contested, n)} : à deux sur les mêmes champions, personne ne les trouve.`);
   const early = games.filter(g => g.place >= 5 && stageNum(g.round) <= 4).length;
   if (early) out.bad.push(`Éliminé avant l'étape 5 dans ${nb(early, n)} : la compo n'a pas eu le temps de se monter.`);
-  const lv = (c.lev || []).filter(l => +l[0] >= 6).map(l => `niv. ${l[0]} en ${l[1]}`).join(', ');
-  if (isReroll(c)) out.todo.push(`Reroll : ${lv || 'suis la montée de niveaux du guide'}. Roll l'or au-dessus de 50 PO jusqu'à ${cName(carry)} 3★, puis monte.`);
-  else out.todo.push(`Fast ${tl8} : ${lv || 'suis la montée de niveaux du guide'}. Garde l'or pour monter, ne roll qu'une fois au niveau ${tl8}.`);
-  if (rec.length) out.todo.push(`Objets ${de(cName(carry))} : ${rec.map(iName).join(' + ')}. Si tes composants ne collent pas, prends une autre compo.`);
+  const lv = (c.lev || []).filter(l => +l[0] >= 6).map(l => `niveau ${l[0]} en ${l[1]}`).join(', ');
+  if (isReroll(c)) out.todo.push(`Montée de niveau : ${lv || 'suis celle du guide'}. Relance la boutique uniquement avec l'or au-dessus de 50 PO, jusqu'à avoir ${cName(carry)} en 3 étoiles, puis monte de niveau.`);
+  else out.todo.push(`Montée de niveau : ${lv || 'suis celle du guide'}. Garde ton or pour monter de niveau ; ne relance la boutique qu'une fois niveau ${tl8}.`);
+  if (rec.length) out.todo.push(`Objets ${de(cName(carry))} : ${rec.map(iName).join(' + ')}. Si tes composants ne vont pas avec, choisis une autre compo.`);
+  if (contested >= 2) out.todo.push(`Regarde les plateaux adverses à l'étape 2-3 (touches flèches) : si quelqu'un a déjà ${cName(carry)}, change de compo.`);
   const when = lines(c.when)[0];
-  if (when) out.todo.push(`À lancer quand : ${when}`);
+  if (when) out.todo.push(`À jouer quand : ${when}`);
   return out;
 }
+
+/* ---- comparaison avec les adversaires (parties enregistrées avec leurs 7 adversaires) ---- */
+/* lob = [place, niveau, dernier round, or restant, objets terminés, force du plateau, a pris ton champion principal, unités en commun] */
+const hasLob = g => g.v === 2 && Array.isArray(g.lob) && g.lob.length > 0;
+const peers = g => hasLob(g) ? g.lob.filter(o => stageNum(o[2]) === stageNum(g.round)) : [];
+const clampS = v => Math.max(3, Math.min(97, Math.round(v)));
+const skLabel = s => s >= 70 ? ['ok', 'Point fort'] : s >= 56 ? ['ok', 'Plutôt bien'] : s >= 44 ? ['mid', 'Dans la moyenne'] : s >= 30 ? ['warn', 'À travailler'] : ['bad', 'Gros point faible'];
+function skills(G){
+  const L = G.filter(hasLob), out = [];
+  if (L.length < 5) return out;
+  /* 1. début de partie : arriver à l'étape 5 */
+  const reach = r => stageNum(r) >= 5, oth = L.flatMap(g => g.lob);
+  const meR = L.filter(g => reach(g.round)).length / L.length, thR = oth.filter(o => reach(o[2])).length / oth.length;
+  out.push({k: 'early', name: 'Début de partie', score: clampS(50 + (meR - thR) * 160),
+    txt: `Tu survis jusqu'à l'étape 5 dans ${pc(meR)} de tes parties. Les autres joueurs de ces mêmes parties : ${pc(thR)}.`,
+    tip: 'Niveau 4 en 2-1, niveau 5 en 2-5, et place tes meilleurs champions même s\'ils ne sont pas dans ta compo. Fabrique un premier objet tôt au lieu de garder tous tes composants. Sous 50 PV à l\'étape 3, dépense de l\'or pour renforcer ton plateau.'});
+  /* comparaisons « au même moment » : avec les joueurs éliminés à la même étape que toi */
+  const P = L.map(g => ({g, p: peers(g)})).filter(x => x.p.length);
+  if (P.length >= 5) {
+    const myl = mean(P.map(x => x.g.lvl)), thl = mean(P.map(x => mean(x.p.map(o => o[1]))));
+    out.push({k: 'lvl', name: 'Montée de niveau', score: clampS(50 + (myl - thl) * 35),
+      txt: `Quand ta partie se termine, tu es niveau ${myl.toFixed(1)} en moyenne. Les joueurs éliminés à la même étape que toi : niveau ${thl.toFixed(1)}.`,
+      tip: 'Achète de l\'XP avec l\'or au-dessus de 50 PO. Repères pour monter vite : niveau 6 en 3-2, 7 en 4-1, 8 en 4-2 ou 5-1. Plus ton niveau est haut, plus tu as de champions sur le plateau et de chances d\'en trouver des chers.'});
+    const myi = mean(P.map(x => x.g.nit)), thi = mean(P.map(x => mean(x.p.map(o => o[4]))));
+    out.push({k: 'items', name: 'Objets', score: clampS(50 + (myi - thi) * 14),
+      txt: `Tu as ${myi.toFixed(1)} objets terminés sur ton plateau à la fin, contre ${thi.toFixed(1)} pour les joueurs éliminés à la même étape.`,
+      tip: 'Assemble tes composants dès que tu en as deux qui vont ensemble : un objet sur le banc ne sert à rien. Prends des objets au carrousel et choisis des augments qui en donnent si tu en manques.'});
+    const myv = mean(P.map(x => x.g.val || 0)), thv = mean(P.map(x => mean(x.p.map(o => o[5]))));
+    const r = thv ? myv / thv : 1;
+    out.push({k: 'board', name: 'Force du plateau', score: clampS(50 + (r - 1) * 110),
+      txt: `La « valeur » de ton plateau à la fin (prix des champions × leurs étoiles) est ${r >= 1 ? `${Math.round((r - 1) * 100)} % plus haute` : `${Math.round((1 - r) * 100)} % plus basse`} que celle des joueurs éliminés à la même étape.`,
+      tip: 'Passe tes champions en 2 étoiles avant de chercher les champions chers : trois champions identiques = une étoile de plus. Vends ce qui ne sert pas à ta compo pour récupérer de l\'or.'});
+  }
+  /* or gaspillé quand on finit 5e-8e */
+  const B = P.filter(x => x.g.place >= 5).map(x => ({g: x.g, p: x.p.filter(o => o[0] >= 5)})).filter(x => x.p.length);
+  if (B.length >= 3) {
+    const mg = mean(B.map(x => x.g.gold || 0)), tg = mean(B.map(x => mean(x.p.map(o => o[3]))));
+    out.push({k: 'gold', name: 'Utilisation de l\'or', score: clampS(50 - (mg - tg) * 2.5),
+      txt: `Quand tu finis entre la 5e et la 8e place, il te reste ${Math.round(mg)} PO en moyenne au moment d'être éliminé. Les autres joueurs dans la même situation : ${Math.round(tg)} PO.`,
+      tip: 'L\'or ne sert plus à rien une fois éliminé. Sous 30 PV, dépense tout (relances de boutique ou XP) avant chaque combat qui peut te sortir.'});
+  }
+  /* choix de compo : éviter de jouer la même que quelqu'un d'autre */
+  const C = L.filter(g => g.cy);
+  if (C.length >= 5) {
+    const ct = C.filter(g => g.lob.some(o => o[6])), al = C.filter(g => !g.lob.some(o => o[6]));
+    const rate = ct.length / C.length;
+    out.push({k: 'contest', name: 'Choix de compo', score: clampS(100 - rate * 125),
+      txt: `Dans ${pc(rate)} de tes parties, un autre joueur jouait le même champion principal que toi${ct.length >= 2 && al.length >= 2 ? ` : tu finis alors ${mean(ct.map(g => g.place)).toFixed(1)}e en moyenne, contre ${mean(al.map(g => g.place)).toFixed(1)}e quand tu es seul dessus` : ''}.`,
+      tip: 'À l\'étape 2 et 3, fais le tour des plateaux adverses. Si quelqu\'un prend déjà les mêmes champions que toi, change de compo tant que c\'est facile.'});
+  }
+  /* fin de partie : transformer les top 4 en 1re/2e place */
+  const T4 = G.filter(g => g.place <= 4);
+  if (T4.length >= 5) {
+    const x = T4.filter(g => g.place <= 2).length / T4.length;
+    out.push({k: 'end', name: 'Fin de partie', score: clampS(50 + (x - .5) * 150),
+      txt: `Quand tu finis dans les 4 premiers, tu termines 1er ou 2e dans ${pc(x)} des cas (la moyenne est 50 %).`,
+      tip: 'En fin de partie, dépense tout ton or pour passer tes champions chers en 2 étoiles, monte niveau 9 si ton plateau tient, et regarde le plateau du dernier adversaire pour placer ton champion principal loin de ses assassins.'});
+  }
+  return out;
+}
+const skHTML = s => { const [c, l] = skLabel(s.score); return `<div class="sk"><div class="skh"><b>${esc(s.name)}</b><span class="skl ${c}">${l}</span></div><div class="skbar" role="img" aria-label="${esc(s.name)} : ${s.score} sur 100"><i class="${c}" style="width:${s.score}%"></i><em></em></div><p>${esc(s.txt)}</p>${s.score < 44 ? `<p class="sktip">→ ${esc(s.tip)}</p>` : ''}</div>`; };
+
 function insights(G){
   const n = G.length, out = [];
   if (n < 5) return [{s: 'warn', t: 'Pas encore assez de parties', f: `${n} partie${n > 1 ? 's' : ''} analysée${n > 1 ? 's' : ''}. L'analyse devient fiable à partir d'une dizaine de parties classées.`}];
-  const avg = mean(G.map(g => g.place)), t4 = G.filter(g => g.place <= 4).length / n, w = G.filter(g => g.place === 1).length / n;
+  const avg = mean(G.map(g => g.place)), t4 = G.filter(g => g.place <= 4).length / n, w = G.filter(g => g.place === 1).length / n, lob = G.some(hasLob);
   /* places */
-  if (t4 < .5) out.push({s: 'bad', t: 'Trop de parties finies dans le bot 4', f: `Top 4 dans ${pc(t4)} de tes parties, place moyenne ${avg.toFixed(2)}. En classé, une 5e place fait perdre des LP : il faut environ 55 % de top 4 pour monter.`, todo: ['Joue la sécurité : une compo tier S ou A que tu connais, plutôt qu\'un pari risqué.', 'Stabilise ton plateau avant de passer sous 40 PV (roll à 4-1 si tu perds en série).', 'Une 4e place vaut mieux qu\'une 1re une fois sur trois.']});
-  else if (t4 < .55) out.push({s: 'warn', t: 'Top 4 juste à la limite', f: `${pc(t4)} de top 4 (place moyenne ${avg.toFixed(2)}) : tu gagnes à peu près autant de LP que tu en perds. Il faut environ 55 % de top 4 pour monter régulièrement.`, todo: ['Transforme tes 5e places en 4e : roll pour stabiliser dès que tu passes sous 40 PV.', 'Évite les compos risquées quand ta partie démarre mal.']});
-  else out.push({s: 'ok', t: 'Tu tiens le top 4', f: `${pc(t4)} de top 4 (place moyenne ${avg.toFixed(2)}) : au-dessus des ~55 % nécessaires pour gagner des LP régulièrement.`});
-  if (t4 >= .5 && w < .17) out.push({s: 'warn', t: 'Tu convertis peu de top 4 en victoires', f: `Seulement ${pc(w)} de top 1 (${G.filter(g => g.place === 1).length} sur ${n}) alors que tu es souvent dans le top 4. Les 1re et 2e places rapportent le plus de LP.`, todo: ['En fin de partie (étape 5+), dépense tout ton or : passe tes unités à 4-5 PO en 2★.', 'Monte niveau 9 si ton plateau est déjà stable à 8.', 'Regarde le plateau du dernier adversaire et déplace ton carry loin de ses assassins.']});
-  /* morts précoces */
+  if (t4 < .5) out.push({s: 'bad', t: 'Trop de parties finies entre la 5e et la 8e place', f: `Tu finis dans les 4 premiers dans ${pc(t4)} de tes parties (place moyenne ${avg.toFixed(2)}). En classé, finir 5e ou plus bas fait perdre des LP : il faut finir dans les 4 premiers environ une partie sur deux (55 %) pour monter.`, todo: ['Joue la sécurité : une compo classée S ou A que tu connais, plutôt qu\'un pari risqué.', 'Renforce ton plateau avant de passer sous 40 PV, même si tu dois dépenser ton or.', 'Une 4e place vaut mieux qu\'une 1re une fois sur trois.']});
+  else if (t4 < .55) out.push({s: 'warn', t: 'Tu es juste à la limite pour monter', f: `Tu finis dans les 4 premiers dans ${pc(t4)} de tes parties (place moyenne ${avg.toFixed(2)}) : tu gagnes à peu près autant de LP que tu en perds. Il faut environ 55 % pour monter régulièrement.`, todo: ['Transforme tes 5e places en 4e : dépense ton or pour renforcer ton plateau dès que tu passes sous 40 PV.', 'Évite les compos risquées quand ta partie démarre mal.']});
+  else out.push({s: 'ok', t: 'Tu finis souvent dans les 4 premiers', f: `${pc(t4)} de tes parties dans les 4 premiers (place moyenne ${avg.toFixed(2)}) : c'est au-dessus des ~55 % qu'il faut pour gagner des LP régulièrement.`});
+  if (t4 >= .5 && w < .17) out.push({s: 'warn', t: 'Peu de victoires', f: `Tu gagnes seulement ${pc(w)} de tes parties (${G.filter(g => g.place === 1).length} sur ${n}) alors que tu finis souvent dans les 4 premiers. Une 1re ou 2e place rapporte beaucoup plus de LP qu'une 3e ou 4e.`, todo: ['En fin de partie, dépense tout ton or : passe tes champions à 4-5 PO en 2 étoiles.', 'Monte niveau 9 si ton plateau tient déjà bien au niveau 8.', 'Regarde le plateau du dernier adversaire et éloigne ton champion principal de ses assassins.']});
+  /* forme récente */
+  if (n >= 12) {
+    const ch = G.slice().sort((a, b) => b.t - a.t), k = Math.min(10, Math.floor(n / 2)), last = mean(ch.slice(0, k).map(g => g.place)), before = mean(ch.slice(k).map(g => g.place));
+    if (before - last >= .5) out.push({s: 'ok', t: 'Tu progresses', f: `Place moyenne ${last.toFixed(2)} sur tes ${k} dernières parties, contre ${before.toFixed(2)} avant. Continue comme ça.`});
+    else if (last - before >= .5) out.push({s: 'warn', t: 'Tu es en baisse ces derniers temps', f: `Place moyenne ${last.toFixed(2)} sur tes ${k} dernières parties, contre ${before.toFixed(2)} avant.`, todo: ['Reviens à la compo qui te réussit le mieux (voir plus bas).', 'Si tu enchaînes les mauvaises parties, fais une pause : la fatigue coûte des LP.']});
+  }
+  /* morts précoces : détail des étapes */
   const bot = G.filter(g => g.place >= 5), early = bot.filter(g => stageNum(g.round) <= 4);
-  if (early.length / n >= .2) out.push({s: 'bad', t: 'Tu meurs trop tôt', f: `${nb(early.length, n)} se terminent avant l'étape 5 (${early.map(g => stageOf(g.round)).slice(0, 5).join(', ')}…). Ton début de partie est trop faible pour que ta compo arrive.`, todo: ['Niveau 4 en 2-1 et niveau 5 en 2-5 : place tes meilleures unités, même hors compo.', 'Construis un objet tôt (le plus utile sur ton plateau du moment), ne garde pas tous les composants.', 'Sous 50 PV en étape 3, roll pour te stabiliser au lieu d\'économiser.']});
-  /* or non dépensé */
-  if (bot.length >= 3) { const gl = mean(bot.map(g => g.gold || 0)), rich = bot.filter(g => (g.gold || 0) >= 20).length; if (gl >= 15) out.push({s: 'warn', t: 'Tu meurs avec de l\'or non dépensé', f: `Quand tu finis 5e à 8e, il te reste en moyenne ${Math.round(gl)} PO (20 PO ou plus dans ${nb(rich, bot.length)}). Cet or ne sert plus à rien une fois éliminé : c'étaient ${Math.floor(gl / 2)} relances de boutique perdues.`, todo: ['Sous 30 PV, dépense tout : relances ou niveau, ce qui renforce le plus ton plateau.', 'Avant un combat qui peut t\'éliminer, garde 0 PO.']}); }
-  /* niveau */
-  const late = G.filter(g => stageNum(g.round) >= 5);
-  if (late.length >= 3) { const lv = mean(late.map(g => g.lvl)); if (lv < 8) out.push({s: 'warn', t: 'Niveau trop bas en fin de partie', f: `Niveau moyen ${lv.toFixed(1)} dans les ${late.length} parties qui atteignent l'étape 5. À ce stade, les autres joueurs sont niveau 8 avec des unités à 4-5 PO.`, todo: [`Fast 8 type : ${[6, 7, 8].map(l => `niv. ${l} en ${med('fast-8', l)}`).join(', ')}.`, 'Achète l\'XP avec l\'or au-dessus de 50 PO plutôt que de le garder.']}); }
+  if (early.length / n >= .2) out.push({s: 'bad', t: 'Tu es éliminé trop tôt', f: `${nb(early.length, n)} se terminent avant l'étape 5 (éliminé en ${early.map(g => stageOf(g.round)).slice(0, 5).join(', ')}…). Ton début de partie est trop faible pour que ta compo ait le temps de se monter.`, todo: ['Niveau 4 en 2-1 et niveau 5 en 2-5 : place tes meilleurs champions, même hors de ta compo.', 'Fabrique un objet tôt (le plus utile pour ton plateau du moment) au lieu de garder tous les composants.', 'Sous 50 PV à l\'étape 3, dépense de l\'or pour renforcer ton plateau au lieu d\'économiser.']});
+  /* sans données adversaires : anciens repères fixes */
+  if (!lob) {
+    if (bot.length >= 3) { const gl = mean(bot.map(g => g.gold || 0)); if (gl >= 15) out.push({s: 'warn', t: 'Tu es éliminé avec de l\'or non dépensé', f: `Quand tu finis entre la 5e et la 8e place, il te reste ${Math.round(gl)} PO en moyenne : c'étaient ${Math.floor(gl / 2)} relances de boutique perdues.`, todo: ['Sous 30 PV, dépense tout : relances ou niveau, ce qui renforce le plus ton plateau.']}); }
+    const late = G.filter(g => stageNum(g.round) >= 5);
+    if (late.length >= 3) { const lv = mean(late.map(g => g.lvl)); if (lv < 8) out.push({s: 'warn', t: 'Niveau trop bas en fin de partie', f: `Niveau moyen ${lv.toFixed(1)} dans les ${late.length} parties qui arrivent à l'étape 5. À ce moment-là, les autres joueurs sont niveau 8 avec des champions à 4-5 PO.`, todo: [`Repères pour monter vite : ${[6, 7, 8].map(l => `niveau ${l} en ${med('fast-8', l)}`).join(', ')}.`, 'Achète l\'XP avec l\'or au-dessus de 50 PO plutôt que de le garder.']}); }
+  }
   /* compos */
   const groups = {};
   G.forEach(g => { const c = gameComp(g), k = c ? c.id : '~' + gameLabel(g); (groups[k] = groups[k] || {c, k: c ? c.n : gameLabel(g), g: []}).g.push(g); });
   const gl = Object.values(groups).map(x => ({...x, n: x.g.length, avg: mean(x.g.map(g => g.place)), t4: x.g.filter(g => g.place <= 4).length / x.g.length}));
   const solid = gl.filter(x => x.c && x.n >= 2).sort((a, b) => a.avg - b.avg);
-  if (solid.length) { const b = solid[0]; if (b.avg < avg) { const d = compDiag(b.c, b.g); out.push({s: 'ok', t: `Ta meilleure compo : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de top 4 sur ${b.n} parties.`, comp: b.c, why: d.good, whyT: 'Ce qui marche', todo: ['Joue-la dès que tes composants s\'y prêtent : c\'est ta valeur sûre pour monter.']}); } }
-  if (solid.length > 1) { const b = solid[solid.length - 1]; if (b.avg >= 4.8 && b.avg > avg + .4) { const d = compDiag(b.c, b.g); out.push({s: 'bad', t: `Compo qui te fait perdre des LP : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de top 4 sur ${b.n} parties.`, comp: b.c, why: d.bad.length ? d.bad : ['Rien d\'anormal sur tes plateaux : elle était sans doute contestée par d\'autres joueurs, ou lancée sans les bons composants.'], whyT: 'Ce qui coince', todo: d.todo}); } }
+  if (solid.length) { const b = solid[0]; if (b.avg < avg) { const d = compDiag(b.c, b.g); out.push({s: 'ok', t: `Ta meilleure compo : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de parties dans les 4 premiers, sur ${b.n} parties.`, comp: b.c, why: d.good, whyT: 'Ce qui marche', todo: ['Joue-la dès que tes composants vont avec : c\'est ta valeur sûre pour monter.']}); } }
+  if (solid.length > 1) { const b = solid[solid.length - 1]; if (b.n >= 3 && b.avg >= 4.8 && b.avg > avg + .4) { const d = compDiag(b.c, b.g); out.push({s: 'bad', prio: `Arrête de la jouer pour l'instant, ou corrige ceci : ${d.bad[0] || 'lance-la seulement avec les bons composants.'}`, t: `Compo qui te fait perdre des LP : ${b.k}`, f: `${compIntro(b.c)} Avec elle : place moyenne ${b.avg.toFixed(2)} (ta moyenne : ${avg.toFixed(2)}) et ${pc(b.t4)} de parties dans les 4 premiers, sur ${b.n} parties.`, comp: b.c, why: d.bad.length ? d.bad : ['Rien d\'anormal sur tes plateaux : elle était sans doute jouée par d\'autres joueurs, ou lancée sans les bons composants.'], whyT: 'Ce qui coince', todo: d.todo}); } }
   const top = gl.slice().sort((a, b) => b.n - a.n)[0];
-  if (top && top.c && top.n / n >= .4 && top.avg > avg + .3) out.push({s: 'warn', t: `Tu forces trop « ${top.k} »`, f: `${nb(top.n, n)} avec cette compo, pour une place moyenne de ${top.avg.toFixed(2)}, moins bien que ta moyenne. Quand plusieurs joueurs la jouent, les unités manquent pour tout le monde.`, comp: top.c, todo: ['Apprends une deuxième compo d\'un autre style (reroll si celle-ci est Fast 8, et inversement).', 'Choisis selon tes composants (onglet Compos, « Mes composants ») et les unités proposées en 2-1.']});
+  if (top && top.c && top.n / n >= .4 && top.avg > avg + .3) out.push({s: 'warn', t: `Tu joues trop souvent « ${top.k} »`, f: `${nb(top.n, n)} avec cette compo, pour une place moyenne de ${top.avg.toFixed(2)} : moins bien que ta moyenne. Si tu la joues à chaque fois, même quand la partie ne s'y prête pas, tu perds des LP.`, comp: top.c, todo: ['Apprends une deuxième compo d\'un autre style (une où l\'on monte vite niveau 8 si celle-ci se joue en relançant la boutique, et inversement).', 'Choisis selon tes composants (onglet Compos, « Mes composants ») et les champions que tu trouves en début de partie.']});
   const meta = G.filter(g => gameComp(g)), off = G.filter(g => !gameComp(g));
-  if (off.length / n >= .4 && off.length >= 3) out.push({s: off.length >= 3 && meta.length >= 3 && mean(off.map(g => g.place)) > mean(meta.map(g => g.place)) ? 'bad' : 'warn', t: 'Trop de parties hors méta', f: `${nb(off.length, n)} ne ressemblent à aucune compo de la tier list (moins de 4 unités en commun)` + (meta.length >= 3 ? `. Place moyenne ${mean(off.map(g => g.place)).toFixed(2)} hors méta contre ${mean(meta.map(g => g.place)).toFixed(2)} avec une compo méta.` : '.'), todo: ['Vise une compo précise dès l\'étape 3 et suis son plateau final.', 'Les compos S et A sont testées sur des milliers de parties : c\'est le moyen le plus fiable de grimper.']});
-  /* tilt */
+  if (off.length / n >= .4 && off.length >= 3) out.push({s: off.length >= 3 && meta.length >= 3 && mean(off.map(g => g.place)) > mean(meta.map(g => g.place)) ? 'bad' : 'warn', t: 'Trop de parties sans compo précise', f: `${nb(off.length, n)} ne ressemblent à aucune compo de la tier list (moins de 4 champions en commun)` + (meta.length >= 3 ? `. Place moyenne ${mean(off.map(g => g.place)).toFixed(2)} dans ces parties, contre ${mean(meta.map(g => g.place)).toFixed(2)} quand tu suis une compo de la tier list.` : '.'), todo: ['Choisis une compo précise dès l\'étape 3 et vise son plateau final.', 'Les compos S et A sont testées sur des milliers de parties : c\'est le moyen le plus fiable de monter.']});
+  /* série noire */
   const chrono = G.slice().sort((a, b) => a.t - b.t), after = [];
   for (let i = 2; i < chrono.length; i++) if (chrono[i - 1].place >= 5 && chrono[i - 2].place >= 5 && chrono[i].t - chrono[i - 1].t < 3 * 3600e3) after.push(chrono[i].place);
-  if (after.length >= 3 && mean(after) > avg + .5) out.push({s: 'warn', t: 'Attention au tilt', f: `Après deux bot 4 d'affilée, ta partie suivante finit en moyenne ${mean(after).toFixed(2)}e (contre ${avg.toFixed(2)} d'habitude), sur ${after.length} cas.`, todo: ['Fais une pause de 15 min après deux mauvaises parties.']});
+  if (after.length >= 3 && mean(after) > avg + .5) out.push({s: 'warn', t: 'Attention aux séries noires', f: `Après deux parties d'affilée entre la 5e et la 8e place, la suivante finit en moyenne ${mean(after).toFixed(2)}e (contre ${avg.toFixed(2)} d'habitude), sur ${after.length} cas. L'énervement fait mal jouer.`, todo: ['Fais une pause de 15 minutes après deux mauvaises parties.']});
   return out.sort((a, b) => ({bad: 0, warn: 1, ok: 2}[a.s] - {bad: 0, warn: 1, ok: 2}[b.s]));
+}
+/* les 3 choses à travailler en premier */
+function priorities(sk, ins){
+  const weak = sk.filter(s => s.score < 44).sort((a, b) => a.score - b.score).map(s => ({t: s.name, f: s.tip}));
+  const bad = ins.filter(i => i.s === 'bad' && i.todo && i.todo.length).map(i => ({t: i.t, f: i.prio || i.todo[0]}));
+  const seen = new Set(), out = [];
+  [...weak, ...bad].forEach(p => { if (!seen.has(p.t) && out.length < 3) { seen.add(p.t); out.push(p); } });
+  const best = sk.slice().sort((a, b) => b.score - a.score)[0];
+  return {list: out, best: best && best.score >= 56 ? best : null};
+}
+/* tout ce qu'il faut pour analyser un joueur */
+function analyse(p){
+  if (!p || p.error) return null;
+  const cur = Math.max(0, ...(p.games || []).map(g => g.set || 0));
+  const all = (p.games || []).filter(g => g.set === cur), ranked = all.filter(g => g.q === 1100), G = ranked.length >= 5 ? ranked : all;
+  const ch = G.slice().sort((a, b) => b.t - a.t), k = Math.min(10, ch.length);
+  return {all, ranked, G, avg: mean(G.map(g => g.place)), t4: G.length ? G.filter(g => g.place <= 4).length / G.length : 0,
+    form: ch.length >= 12 ? mean(ch.slice(k).map(g => g.place)) - mean(ch.slice(0, k).map(g => g.place)) : null, sk: skills(G)};
 }
 const SEVT = {bad: 'Lacune', warn: 'À améliorer', ok: 'Point fort'};
 const insHTML = i => `<div class="ins"><span class="sev ${i.s}"></span><div>
@@ -839,10 +941,13 @@ function playerBar(PL, keyError){
   if (!PL) return '';
   const tabs = PL.length > 1 ? `<div class="pills" id="plTabs" style="margin-bottom:12px">${PL.map((p, i) => `<button type="button" class="pill" data-i="${i}" aria-pressed="${i === curPlayer}">${esc(p.riotId)}${p.rank ? ` · ${esc(rankTxt(p.rank))}` : ''}</button>`).join('')}</div>` : '';
   const warn = keyError ? `<div class="unl" style="margin-bottom:12px">La clé API Riot a expiré : ces profils datent de la dernière mise à jour réussie. Demande à Claude une « nouvelle clé ».</div>` : '';
-  const group = PL.length > 1 ? `<div class="card" style="margin-bottom:16px"><h3>Le groupe</h3><div class="scroll"><table class="tbl"><thead><tr><th>Joueur</th><th>Rang officiel</th><th class="num">LP</th><th class="num">Parties classées (saison)</th></tr></thead><tbody>${PL.map(p => `<tr><td>${esc(p.riotId)}</td><td style="color:${p.rank ? TCOL[p.rank.tier] : 'var(--mute)'}">${esc(p.error ? 'Erreur' : rankTxt(p.rank))}</td><td class="num">${p.rank ? p.rank.lp : '–'}</td><td class="num">${p.rank ? p.rank.w + p.rank.l : '–'}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+  const A = PL.map(analyse);
+  const form = a => !a || a.form === null ? '<span class="mute">–</span>' : a.form >= .3 ? '<span style="color:var(--c)">↗ en progrès</span>' : a.form <= -.3 ? '<span style="color:var(--s)">↘ en baisse</span>' : '<span class="mute">→ stable</span>';
+  const bestW = a => { const s = (a && a.sk || []).slice().sort((x, y) => y.score - x.score); return s.length ? [s[0], s[s.length - 1]] : [null, null]; };
+  const group = PL.length > 1 ? `<div class="card" style="margin-bottom:16px"><h3>Le groupe</h3><div class="scroll"><table class="tbl grp"><thead><tr><th>Joueur</th><th>Rang</th><th class="num">Place moy.</th><th class="num">Top 4</th><th>Forme</th><th>Point fort</th><th>À travailler</th></tr></thead><tbody>${PL.map((p, i) => { const a = A[i], [b, w] = bestW(a); return `<tr data-i="${i}" class="${i === curPlayer ? 'on' : ''}" tabindex="0"><td><b>${esc(p.riotId)}</b></td><td style="color:${p.rank ? TCOL[p.rank.tier] : 'var(--mute)'};white-space:nowrap">${esc(p.error ? 'Erreur' : rankTxt(p.rank))}${p.rank ? ` · ${p.rank.lp} LP` : ''}</td><td class="num">${a && a.G.length ? a.avg.toFixed(2) : '–'}</td><td class="num">${a && a.G.length ? pc(a.t4) : '–'}</td><td style="white-space:nowrap">${form(a)}</td><td>${b && b.score >= 50 ? esc(b.name) : '<span class="mute">–</span>'}</td><td>${w && w.score < 50 ? esc(w.name) : '<span class="mute">–</span>'}</td></tr>`; }).join('')}</tbody></table></div><p class="small mute" style="margin:8px 0 0">Calculé sur les parties classées du set en cours. « Forme » compare les 10 dernières parties aux précédentes. Clique sur un joueur pour voir son analyse.</p></div>` : '';
   return warn + tabs + group;
 }
-$('#profile').addEventListener('click', e => { const go = e.target.closest('[data-open]'); if (go) { open = go.dataset.open; store.set('t19-open', open); renderList(); location.hash = 'compos'; setTimeout(() => document.querySelector(`.row[data-id="${CSS.escape(open)}"]`)?.scrollIntoView({block: 'start'}), 60); return; } const b = e.target.closest('#plTabs .pill'); if (!b) return; curPlayer = +b.dataset.i; store.set('t19-player', curPlayer); renderProfile(); });
+$('#profile').addEventListener('click', e => { const go = e.target.closest('[data-open]'); if (go) { open = go.dataset.open; store.set('t19-open', open); renderList(); location.hash = 'compos'; setTimeout(() => document.querySelector(`.row[data-id="${CSS.escape(open)}"]`)?.scrollIntoView({block: 'start'}), 60); return; } const b = e.target.closest('#plTabs .pill, .grp tr[data-i]'); if (!b) return; curPlayer = +b.dataset.i; store.set('t19-player', curPlayer); renderProfile(); });
 function renderPlayer(ME, el, PL, keyError){
   const bar = playerBar(PL, keyError);
   const setup = `<div class="card setup"><h3>Brancher ton compte Riot</h3><p class="mute" style="margin:0">Le site lit tes parties via l'API officielle de Riot. Une fois branché, tout se met à jour automatiquement chaque jour : rang, LP, parties, compos jouées et analyse de tes lacunes.</p><ol>
@@ -852,9 +957,12 @@ function renderPlayer(ME, el, PL, keyError){
     <p class="small mute" style="margin:8px 0 0">La clé de développement expire toutes les 24 h. Pour ne plus y toucher, demande une « Personal API Key » sur le même site (validation par Riot, quelques jours).</p></div>`;
   if (!ME || ME.error === 'config' || ME.error === 'key') { el.innerHTML = setup; return; }
   if (ME.error) { el.innerHTML = bar + `<div class="card"><h3>Impossible de lire le profil${ME.riotId ? ' ' + esc(ME.riotId) : ''}</h3><p class="mute">${ME.error === 'expired' ? 'Ta clé API Riot a expiré ou est invalide. Récupère une nouvelle clé sur developer.riotgames.com et remplace le contenu de riot/key.txt.' : esc(ME.detail || 'Erreur de l\'API Riot.')}</p></div>` + (PL ? '' : setup); return; }
-  const cur = Math.max(0, ...(ME.games || []).map(g => g.set || 0));
-  const all = (ME.games || []).filter(g => g.set === cur), ranked = all.filter(g => g.q === 1100), G = ranked.length >= 5 ? ranked : all;
+  const AN = analyse(ME), {all, ranked, G} = AN;
   all.forEach(g => g.aug = (g.aug || []).filter(Boolean));
+  const ins = insights(G), sk = AN.sk, pr = priorities(sk, ins);
+  /* duels dans les parties jouées ensemble */
+  const ids = new Map(all.map(g => [g.id, g.place]));
+  const duels = (PL || []).filter(q => q !== undefined && q.riotId !== ME.riotId && !q.error).map(q => { const sh = (q.games || []).filter(g => ids.has(g.id)); return {q, n: sh.length, ahead: sh.filter(g => ids.get(g.id) < g.place).length, me: mean(sh.map(g => ids.get(g.id))), them: mean(sh.map(g => g.place))}; }).filter(d => d.n);
   const lpg = lpPerGame(ME, ranked), r = ME.rank, pts = lpSeries(ME, ranked, lpg);
   const avg = mean(G.map(g => g.place)), dist = [1,2,3,4,5,6,7,8].map(p => G.filter(g => g.place === p).length), mx = Math.max(1, ...dist);
   const known = Object.values(lpg), upd = ME.updated ? new Date(ME.updated) : null;
@@ -872,16 +980,19 @@ function renderPlayer(ME, el, PL, keyError){
       <p class="small mute" style="margin:6px 0 0">Courbe reconstituée depuis ton rang actuel et tes places (1re ≈ +40, 8e ≈ −40) ; les points mesurés par la mise à jour quotidienne remplacent l'estimation. Survole la courbe pour le détail de chaque partie.</p>
     </div>
     <div class="stats">${[['Parties analysées', G.length + (G === ranked ? ' classées' : '')], ['Place moy.', G.length ? avg.toFixed(2) : '–'], ['Top 4', G.length ? pc(G.filter(g => g.place <= 4).length / G.length) : '–'], ['Top 1', G.length ? pc(dist[0] / G.length) : '–'], ['Niveau moyen', G.length ? mean(G.map(g => g.lvl)).toFixed(1) : '–']].map(s => `<div class="stat"><span class="small mute">${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
+    ${G.length >= 5 ? `<div class="card brief"><h3>Ton bilan en bref</h3>${pr.list.length ? `<p class="mute" style="margin:0 0 8px">${pr.list.length === 1 ? 'La chose qui te ferait' : `Les ${pr.list.length} choses qui te feraient`} gagner le plus de LP :</p><ol class="prio">${pr.list.map(p => `<li><b>${esc(p.t)}</b><span>${esc(p.f)}</span></li>`).join('')}</ol>` : '<p style="margin:0">Aucun gros point faible : tu es au niveau ou au-dessus des joueurs que tu affrontes partout. Continue à jouer tes meilleures compos.</p>'}${pr.best ? `<p class="small" style="margin:10px 0 0"><b style="color:var(--c)">Ton point fort : ${esc(pr.best.name)}.</b> <span class="mute">${esc(pr.best.txt)}</span></p>` : ''}</div>` : ''}
+    ${sk.length ? `<div class="card" style="margin-bottom:16px"><h3>Tes compétences comparées aux autres joueurs</h3><p class="small mute" style="margin:0 0 12px">Chaque barre compare tes parties avec celles des 7 adversaires de ces mêmes parties. Le trait blanc au milieu = la moyenne des autres : à droite, tu fais mieux ; à gauche, moins bien. Pour être juste, on te compare aux joueurs éliminés au même moment que toi.</p><div class="sks">${sk.map(skHTML).join('')}</div></div>` : ''}
     <div class="cols2">
-      <div class="card"><h3>Tes lacunes et tes points forts</h3>${insights(G).map(insHTML).join('')}<p class="small mute" style="margin:10px 0 0">Analyse automatique de tes ${G.length} dernières parties${G === ranked ? ' classées' : ''} du set actuel : tes plateaux finaux sont comparés aux guides des compos. Le rouge est à corriger en priorité.</p></div>
+      <div class="card"><h3>Analyse détaillée</h3>${ins.map(insHTML).join('')}<p class="small mute" style="margin:10px 0 0">Analyse automatique de tes ${G.length} dernières parties${G === ranked ? ' classées' : ''} du set actuel : tes plateaux de fin de partie sont comparés aux guides des compos et à tes adversaires. Le rouge est à corriger en priorité.</p></div>
       <div class="card"><h3>Répartition des places</h3><div class="dist">${dist.map((v, i) => `<div class="${i === 0 ? 'w' : i < 4 ? 't4' : ''}"><span>${v}</span><i style="height:${v / mx * 100}%"></i><b>${i + 1}</b></div>`).join('')}</div>
         <h3 style="margin-top:18px">Tes compos</h3><div class="scroll"><table class="tbl"><thead><tr><th>Compo</th><th class="num">Parties</th><th class="num">Place moy.</th><th class="num">Top 4</th></tr></thead><tbody>${comps.map(c => `<tr><td>${esc(c.k)}</td><td class="num">${c.n}</td><td class="num">${c.avg.toFixed(2)}</td><td class="num">${pc(c.t4)}</td></tr>`).join('')}</tbody></table></div></div>
     </div>
     ${augRows.length ? `<div class="card" style="margin-top:16px"><h3>Tes augments (2 parties ou plus)</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))">${augRows.map(a => `<div class="aug" style="border:0"><span class="aimg">${aImg(a.o)}</span><div><b>${esc(aName(a.o))}</b><div class="small mute">${a.n} parties · place moy. ${a.avg.toFixed(2)}</div></div></div>`).join('')}</div></div>` : ''}
+    ${duels.length ? `<div class="card" style="margin-top:16px"><h3>Face aux autres joueurs du groupe</h3><p class="small mute" style="margin:0 0 8px">Dans les parties où vous étiez ensemble (set en cours, tous modes).</p><div class="scroll"><table class="tbl"><thead><tr><th>Contre</th><th class="num">Parties ensemble</th><th class="num">Tu finis devant</th><th class="num">Ta place moy.</th><th class="num">Sa place moy.</th></tr></thead><tbody>${duels.sort((a, b) => b.n - a.n).map(d => `<tr><td>${esc(d.q.riotId)}</td><td class="num">${d.n}</td><td class="num" style="color:${d.ahead * 2 > d.n ? 'var(--c)' : d.ahead * 2 < d.n ? 'var(--s)' : 'inherit'}">${d.ahead} fois sur ${d.n}</td><td class="num">${d.me.toFixed(2)}</td><td class="num">${d.them.toFixed(2)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
     <h2 style="margin:24px 0 10px">Dernières parties</h2>
     ${all.slice(0, 20).map(g => { const units = (g.u || []).map(u => ({s: idSlug(u[0], 'c') || u[0], st: u[1], it: (u[2] || []).map(i => idSlug(i, 'i') || i)})).sort((a, b) => (CH[b.s]?.c || 0) - (CH[a.s]?.c || 0)); const d = lpg[g.id];
       return `<div class="game" style="--pc:${PCOL(g.place)}"><div class="gp">${g.place}<small>${g.place === 1 ? 'TOP 1' : g.place <= 4 ? 'TOP 4' : 'BOT 4'}</small></div><div>
-        <div class="gmeta"><b>${esc(gameLabel(g))}</b><span>${esc(QN[g.q] || 'Autre mode')}</span><span>${new Date(g.t).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><span>Niv. ${g.lvl}</span><span>Fin en ${stageOf(g.round)}</span><span>${g.gold} PO restantes</span>${d !== undefined ? `<b style="color:${d >= 0 ? 'var(--c)' : 'var(--s)'}">${d >= 0 ? '+' : ''}${d} LP</b>` : ''}</div>
+        <div class="gmeta"><b>${esc(gameLabel(g))}</b><span>${esc(QN[g.q] || 'Autre mode')}</span><span>${new Date(g.t).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><span>Niv. ${g.lvl}</span><span>Fin en ${stageOf(g.round)}</span><span>${g.gold} PO restantes</span>${hasLob(g) && g.lob.some(o => o[6]) ? `<span style="color:var(--a)" title="Un autre joueur avait aussi ton champion principal">Compo disputée (${g.lob.filter(o => o[6]).length})</span>` : ''}${d !== undefined ? `<b style="color:${d >= 0 ? 'var(--c)' : 'var(--s)'}">${d >= 0 ? '+' : ''}${d} LP</b>` : ''}</div>
         <div class="gunits">${units.map(u => `<div class="unit">${por(u.s, '', u.st)}<span class="uits">${u.it.map(i => item(i)).join('')}</span></div>`).join('')}</div></div></div>`; }).join('') || '<p class="mute">Aucune partie trouvée.</p>'}`;
   drawLP(ME, pts);
 }
